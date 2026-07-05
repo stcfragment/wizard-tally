@@ -420,7 +420,8 @@ input:focus { border-color: var(--accent); }
   color: var(--text-dim);
   opacity: 0.7;
 }
-.disclaimer a { color: inherit; }
+.home-footer a { color: inherit; }
+.build-tag .sep { margin: 0 7px; }
 .rejoin-card {
   text-align: center;
   font-size: 1.05rem;

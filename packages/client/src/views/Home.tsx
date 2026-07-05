@@ -283,7 +283,17 @@ export function Home({
       )}
 
       <footer className="home-footer">
-        {me?.buildId && <p className="build-tag">build {me.buildId}</p>}
+        <p className="build-tag">
+          {me?.buildId && (
+            <>
+              build {me.buildId}
+              <span className="sep">·</span>
+            </>
+          )}
+          <a href="https://github.com/stcfragment/wizard-tally" target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+        </p>
         <p className="disclaimer">
           Unofficial fan-made scorekeeper. Not affiliated with the makers of the{' '}
           <a href="https://www.wizardcards.com/" target="_blank" rel="noreferrer">
