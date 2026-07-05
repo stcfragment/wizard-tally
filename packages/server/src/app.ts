@@ -9,7 +9,8 @@ import type { AuthService } from './auth.ts';
 import { avatarFor } from './auth.ts';
 import type { ApiError, GameManager, Identity } from './gameManager.ts';
 import { statusForError } from './gameManager.ts';
-import { clientKeyOf, rateLimit } from './rateLimit.ts';
+import { logEvent } from './log.ts';
+import { clientIp, clientKeyOf, rateLimit } from './rateLimit.ts';
 import { securityHeadersMiddleware } from './securityHeaders.ts';
 
 const ACTION_TYPE_SET = new Set<string>(ACTION_TYPES);
@@ -155,7 +156,8 @@ export function createApp(manager: GameManager, options: AppOptions = {}) {
       return fail(c, { code: 'BAD_REQUEST', message: 'Expected {credential}.' });
     }
     try {
-      const { token, user } = await auth.signIn(body.credential);
+      const { token, user, newUser } = await auth.signIn(body.credential);
+      logEvent('sign_in', { player: `google:${user.sub}`, ip: clientIp(c), newUser });
       setCookie(c, SESSION_COOKIE, token, {
         httpOnly: true,
         secure: options.production ?? false,

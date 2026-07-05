@@ -1,5 +1,6 @@
 import type { BidMode, ErrorCode, GameAction, GameState, HistorySummary, PlayerView } from '@wizard/shared';
 import { applyAction, createGame, historySummary, MAX_NAME_LENGTH, setAvatar, setConnected, validPlayerName, viewFor } from '@wizard/shared';
+import { logEvent, loggableKey } from './log.ts';
 import { newRoomCode, normalizeRoomCode } from './roomCode.ts';
 import type { GameStore } from './store/GameStore.ts';
 
@@ -143,6 +144,11 @@ export class GameManager {
     };
     this.games.set(code, entry);
     await this.persist(entry);
+    logEvent('lobby_created', {
+      gameId: state.id,
+      code,
+      host: loggableKey(identity.keys[0]!),
+    });
     return { ok: true, value: { code, playerId: hostId, view: viewFor(state, hostId) } };
   }
 
@@ -214,15 +220,66 @@ export class GameManager {
     return { ok: true, value: viewFor(entry.state, playerId) };
   }
 
+  /** Identity keys in seat order, guest tokens hashed — safe for event logs. */
+  private playersForLog(entry: GameEntry): string[] {
+    const keyOf = new Map<string, string>();
+    for (const [key, playerId] of entry.identities) {
+      if (!keyOf.has(playerId)) keyOf.set(playerId, key);
+    }
+    return entry.state.players.map((p) => {
+      const key = keyOf.get(p.id);
+      return key ? loggableKey(key) : 'unknown';
+    });
+  }
+
+  private minutesSinceCreate(entry: GameEntry, end = Date.now()): number {
+    return Math.max(0, Math.round((end - entry.state.createdAt) / 60_000));
+  }
+
   async act(code: string, identity: Identity, action: GameAction): Promise<Result<PlayerView>> {
     const resolved = this.resolve(code, identity);
     if (!resolved.ok) return resolved;
     const { entry, playerId } = resolved.value;
 
+    const prevPhase = entry.state.phase;
+    const prevRound = entry.state.currentRound;
     const result = applyAction(entry.state, action, { playerId, now: Date.now() });
     if (!result.ok) return { ok: false, error: result.error };
     entry.state = result.state;
     entry.lastActivityAt = Date.now();
+
+    const next = entry.state;
+    if (action.type === 'start') {
+      logEvent('game_started', {
+        gameId: next.id,
+        code: next.code,
+        playerCount: next.players.length,
+        bidMode: next.bidMode,
+        totalRounds: next.totalRounds,
+        players: this.playersForLog(entry),
+      });
+    } else if (next.phase === 'finished' && prevPhase !== 'finished') {
+      logEvent('game_finished', {
+        gameId: next.id,
+        code: next.code,
+        playerCount: next.players.length,
+        totalRounds: next.totalRounds,
+        durationMinutes: this.minutesSinceCreate(entry, next.finishedAt ?? Date.now()),
+        winningScore: historySummary(next).standings[0]?.total ?? 0,
+        players: this.playersForLog(entry),
+      });
+    } else if (next.phase === 'abandoned' && prevPhase !== 'abandoned') {
+      logEvent('game_abandoned', {
+        gameId: next.id,
+        code: next.code,
+        playerCount: next.players.length,
+        round: prevRound,
+        phase: prevPhase,
+        reason: 'player',
+        durationMinutes: this.minutesSinceCreate(entry),
+        players: this.playersForLog(entry),
+      });
+    }
 
     // A kicked player's identity must stop working (for this game only).
     if (action.type === 'kick') {
@@ -357,10 +414,22 @@ export class GameManager {
       const idleLimit = entry.state.phase === 'lobby' ? IDLE_LOBBY_MS : IDLE_ACTIVE_MS;
       if (idleMs < idleLimit) continue;
       const host = entry.state.players.find((p) => p.isHost)!;
+      const prevPhase = entry.state.phase;
+      const prevRound = entry.state.currentRound;
       const result = applyAction(entry.state, { type: 'abandon' }, { playerId: host.id, now });
       if (result.ok) {
         entry.state = result.state;
         await this.persist(entry);
+        logEvent('game_abandoned', {
+          gameId: entry.state.id,
+          code: entry.state.code,
+          playerCount: entry.state.players.length,
+          round: prevRound,
+          phase: prevPhase,
+          reason: 'janitor',
+          durationMinutes: this.minutesSinceCreate(entry, now),
+          players: this.playersForLog(entry),
+        });
       }
       this.evict(code);
     }

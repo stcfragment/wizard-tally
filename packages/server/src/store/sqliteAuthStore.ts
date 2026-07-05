@@ -44,7 +44,10 @@ export class SqliteAuthStore implements AuthStore {
     await this.deleteExpired(Date.now());
   }
 
-  async upsertUser(user: AuthUser, now: number): Promise<void> {
+  async upsertUser(user: AuthUser, now: number): Promise<boolean> {
+    const existed = this.db
+      .query('SELECT 1 AS x FROM users WHERE sub = $sub')
+      .get({ $sub: user.sub });
     this.db
       .query(
         `INSERT INTO users (sub, name, given_name, picture, email, created_at, last_login)
@@ -61,6 +64,7 @@ export class SqliteAuthStore implements AuthStore {
         $email: user.email,
         $now: now,
       });
+    return !existed;
   }
 
   async createSession(tokenHash: string, sub: string, now: number, expiresAt: number): Promise<void> {

@@ -32,6 +32,12 @@ export function clientKeyOf(c: Context): string {
   return 'ip:unknown';
 }
 
+/** The trusted client IP: the rightmost X-Forwarded-For hop (proxy-appended). */
+export function clientIp(c: Context): string {
+  const last = c.req.header('x-forwarded-for')?.split(',').pop()?.trim();
+  return last || 'unknown';
+}
+
 /** Fixed-window in-memory limiter. 429 + Retry-After when a bucket overflows. */
 export function rateLimit(opts: RateLimitOptions): MiddlewareHandler {
   const { windowMs, max, keyOf, now = Date.now } = opts;

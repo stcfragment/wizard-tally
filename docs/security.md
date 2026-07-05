@@ -128,6 +128,14 @@ of bugs the 2026-07 review actually found.
 - Confirm headers on the wire from outside (`curl -sI https://… | grep -iE 'content-security|strict-transport|x-content'`).
 - Confirm `Secure` on both cookies (production mode) and that HSTS comes from the TLS terminator.
 
+## Event logs
+
+Structured JSON events on stdout (`log.ts` — sign_in, lobby_created, game_started,
+game_finished, game_abandoned) land in Cloud Logging / docker logs. Privacy contract:
+sign_in records the client IP; identities appear only as pseudonymous keys — Google
+subs as-is, guest tokens ONLY as a sha256 prefix (`loggableKey`) because the raw token
+is a bearer credential. Never log emails, display names, or raw guest tokens.
+
 ## Known accepted risks
 
 - Guest token in localStorage is JS-readable (the cookie copy is httpOnly, but the origin

@@ -147,7 +147,11 @@ export class LibsqlAuthStore implements AuthStore {
     await this.deleteExpired(Date.now());
   }
 
-  async upsertUser(user: AuthUser, now: number): Promise<void> {
+  async upsertUser(user: AuthUser, now: number): Promise<boolean> {
+    const { rows } = await this.client.execute({
+      sql: 'SELECT 1 AS x FROM users WHERE sub = ?',
+      args: [user.sub],
+    });
     await this.client.execute({
       sql: `INSERT INTO users (sub, name, given_name, picture, email, created_at, last_login)
             VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -157,6 +161,7 @@ export class LibsqlAuthStore implements AuthStore {
               last_login = excluded.last_login`,
       args: [user.sub, user.name, user.givenName, user.picture, user.email, now, now],
     });
+    return rows.length === 0;
   }
 
   async createSession(tokenHash: string, sub: string, now: number, expiresAt: number): Promise<void> {

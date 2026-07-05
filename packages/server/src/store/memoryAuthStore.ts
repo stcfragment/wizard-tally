@@ -6,8 +6,10 @@ export class MemoryAuthStore implements AuthStore {
 
   async init(): Promise<void> {}
 
-  async upsertUser(user: AuthUser): Promise<void> {
+  async upsertUser(user: AuthUser): Promise<boolean> {
+    const existed = this.users.has(user.sub);
     this.users.set(user.sub, { ...user });
+    return !existed;
   }
 
   async createSession(tokenHash: string, sub: string, _now: number, expiresAt: number): Promise<void> {

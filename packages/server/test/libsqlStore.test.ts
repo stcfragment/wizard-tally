@@ -103,7 +103,8 @@ describe('LibsqlAuthStore', () => {
       sub: 'g-123', name: 'Merlin Test', givenName: 'Merlin',
       picture: 'https://example.com/p.png', email: 'merlin@example.com',
     };
-    await store.upsertUser(user, 1000);
+    expect(await store.upsertUser(user, 1000)).toBe(true); // first sight = sign-up
+    expect(await store.upsertUser(user, 1001)).toBe(false);
     await store.createSession('hash-1', 'g-123', 1000, 5000);
 
     const hit = await store.sessionUser('hash-1', 2000);

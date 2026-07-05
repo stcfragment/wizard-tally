@@ -57,7 +57,7 @@ export class AuthService {
     private now: () => number = Date.now
   ) {}
 
-  async signIn(credential: string): Promise<{ token: string; user: AuthUser }> {
+  async signIn(credential: string): Promise<{ token: string; user: AuthUser; newUser: boolean }> {
     const claims = await this.verify(credential);
     const user: AuthUser = {
       sub: claims.sub,
@@ -67,10 +67,10 @@ export class AuthService {
       email: claims.email ?? null,
     };
     const now = this.now();
-    await this.store.upsertUser(user, now);
+    const newUser = await this.store.upsertUser(user, now);
     const token = `${crypto.randomUUID()}${crypto.randomUUID()}`;
     await this.store.createSession(hashToken(token), user.sub, now, now + SESSION_TTL_MS);
-    return { token, user };
+    return { token, user, newUser };
   }
 
   async userForSession(token: string): Promise<AuthUser | null> {
