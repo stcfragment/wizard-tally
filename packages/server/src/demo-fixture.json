@@ -1,0 +1,4278 @@
+[
+ {
+  "state": {
+   "id": "00000000-0000-4000-8000-000000000000",
+   "code": "HS00",
+   "phase": "finished",
+   "bidMode": "secret",
+   "players": [
+    {
+     "id": "p1",
+     "name": "Merlin",
+     "seat": 0,
+     "isHost": true,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p2",
+     "name": "Gandalf",
+     "seat": 1,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p3",
+     "name": "Dresden",
+     "seat": 2,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p4",
+     "name": "Sabrina",
+     "seat": 3,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+    }
+   ],
+   "seq": 4,
+   "initialDealerId": "p1",
+   "totalRounds": 15,
+   "currentRound": 15,
+   "rounds": [
+    {
+     "round": 1,
+     "dealerId": "p1",
+     "trump": "clubs",
+     "bids": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 0,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 0,
+      "p4": 0
+     }
+    },
+    {
+     "round": 2,
+     "dealerId": "p2",
+     "trump": "clubs",
+     "bids": {
+      "p1": 2,
+      "p2": 0,
+      "p3": 0,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 0,
+      "p3": 0,
+      "p4": 0
+     }
+    },
+    {
+     "round": 3,
+     "dealerId": "p3",
+     "trump": "spades",
+     "bids": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 1,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 0,
+      "p4": 0
+     }
+    },
+    {
+     "round": 4,
+     "dealerId": "p4",
+     "trump": "clubs",
+     "bids": {
+      "p1": 3,
+      "p2": 2,
+      "p3": 1,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 1,
+      "p3": 0,
+      "p4": 0
+     }
+    },
+    {
+     "round": 5,
+     "dealerId": "p1",
+     "trump": "clubs",
+     "bids": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 1,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 0,
+      "p4": 1
+     }
+    },
+    {
+     "round": 6,
+     "dealerId": "p2",
+     "trump": "spades",
+     "bids": {
+      "p1": 3,
+      "p2": 1,
+      "p3": 1,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 0,
+      "p3": 1,
+      "p4": 2
+     }
+    },
+    {
+     "round": 7,
+     "dealerId": "p3",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 2,
+      "p2": 0,
+      "p3": 3,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 3,
+      "p4": 1
+     }
+    },
+    {
+     "round": 8,
+     "dealerId": "p4",
+     "trump": "hearts",
+     "bids": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 2,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 2,
+      "p4": 2
+     }
+    },
+    {
+     "round": 9,
+     "dealerId": "p1",
+     "trump": "clubs",
+     "bids": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 6,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 1,
+      "p3": 5,
+      "p4": 0
+     }
+    },
+    {
+     "round": 10,
+     "dealerId": "p2",
+     "trump": "hearts",
+     "bids": {
+      "p1": 4,
+      "p2": 3,
+      "p3": 1,
+      "p4": 5
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 2,
+      "p3": 0,
+      "p4": 5
+     }
+    },
+    {
+     "round": 11,
+     "dealerId": "p3",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 4,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 4,
+      "p4": 3
+     }
+    },
+    {
+     "round": 12,
+     "dealerId": "p4",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 3,
+      "p2": 4,
+      "p3": 3,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 3,
+      "p3": 3,
+      "p4": 2
+     }
+    },
+    {
+     "round": 13,
+     "dealerId": "p1",
+     "trump": "hearts",
+     "bids": {
+      "p1": 2,
+      "p2": 4,
+      "p3": 3,
+      "p4": 4
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 4,
+      "p3": 3,
+      "p4": 4
+     }
+    },
+    {
+     "round": 14,
+     "dealerId": "p2",
+     "trump": "spades",
+     "bids": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 8,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 8,
+      "p4": 3
+     }
+    },
+    {
+     "round": 15,
+     "dealerId": "p3",
+     "trump": "none",
+     "bids": {
+      "p1": 3,
+      "p2": 7,
+      "p3": 4,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 7,
+      "p3": 3,
+      "p4": 1
+     }
+    }
+   ],
+   "version": 154,
+   "createdAt": 1782054000000,
+   "finishedAt": 1782054000000
+  },
+  "tokens": {
+   "guest:demo-merlin-21": "p1",
+   "guest:demo-gandalf-21": "p2",
+   "guest:demo-dresden-21": "p3",
+   "guest:demo-sabrina-21": "p4"
+  },
+  "updatedAt": 1782054000000
+ },
+ {
+  "state": {
+   "id": "00000000-0000-4000-8000-000000000001",
+   "code": "HS01",
+   "phase": "finished",
+   "bidMode": "secret",
+   "players": [
+    {
+     "id": "p1",
+     "name": "Merlin",
+     "seat": 0,
+     "isHost": true,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p2",
+     "name": "Gandalf",
+     "seat": 1,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p3",
+     "name": "Dresden",
+     "seat": 2,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p4",
+     "name": "Sabrina",
+     "seat": 3,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+    }
+   ],
+   "seq": 4,
+   "initialDealerId": "p1",
+   "totalRounds": 15,
+   "currentRound": 15,
+   "rounds": [
+    {
+     "round": 1,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 1,
+      "p2": 1,
+      "p3": 0,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 0,
+      "p4": 0
+     }
+    },
+    {
+     "round": 2,
+     "dealerId": "p2",
+     "trump": "clubs",
+     "bids": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 1,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 1,
+      "p4": 0
+     }
+    },
+    {
+     "round": 3,
+     "dealerId": "p3",
+     "trump": "clubs",
+     "bids": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 1,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 1,
+      "p4": 1
+     }
+    },
+    {
+     "round": 4,
+     "dealerId": "p4",
+     "trump": "clubs",
+     "bids": {
+      "p1": 2,
+      "p2": 3,
+      "p3": 1,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 0,
+      "p4": 1
+     }
+    },
+    {
+     "round": 5,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 2,
+      "p2": 0,
+      "p3": 0,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 0,
+      "p3": 1,
+      "p4": 2
+     }
+    },
+    {
+     "round": 6,
+     "dealerId": "p2",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 3,
+      "p2": 2,
+      "p3": 2,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 3,
+      "p4": 0
+     }
+    },
+    {
+     "round": 7,
+     "dealerId": "p3",
+     "trump": "clubs",
+     "bids": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 1,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 1,
+      "p4": 3
+     }
+    },
+    {
+     "round": 8,
+     "dealerId": "p4",
+     "trump": "clubs",
+     "bids": {
+      "p1": 0,
+      "p2": 5,
+      "p3": 1,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 4,
+      "p3": 2,
+      "p4": 1
+     }
+    },
+    {
+     "round": 9,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 3,
+      "p2": 3,
+      "p3": 0,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 3,
+      "p3": 0,
+      "p4": 2
+     }
+    },
+    {
+     "round": 10,
+     "dealerId": "p2",
+     "trump": "spades",
+     "bids": {
+      "p1": 3,
+      "p2": 4,
+      "p3": 4,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 3,
+      "p3": 3,
+      "p4": 1
+     }
+    },
+    {
+     "round": 11,
+     "dealerId": "p3",
+     "trump": "clubs",
+     "bids": {
+      "p1": 4,
+      "p2": 2,
+      "p3": 3,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 2,
+      "p3": 3,
+      "p4": 2
+     }
+    },
+    {
+     "round": 12,
+     "dealerId": "p4",
+     "trump": "clubs",
+     "bids": {
+      "p1": 3,
+      "p2": 4,
+      "p3": 5,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 4,
+      "p3": 4,
+      "p4": 2
+     }
+    },
+    {
+     "round": 13,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 6,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 2,
+      "p3": 7,
+      "p4": 1
+     }
+    },
+    {
+     "round": 14,
+     "dealerId": "p2",
+     "trump": "hearts",
+     "bids": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 4,
+      "p4": 5
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 3,
+      "p3": 4,
+      "p4": 5
+     }
+    },
+    {
+     "round": 15,
+     "dealerId": "p3",
+     "trump": "none",
+     "bids": {
+      "p1": 6,
+      "p2": 1,
+      "p3": 4,
+      "p4": 6
+     },
+     "tricks": {
+      "p1": 6,
+      "p2": 1,
+      "p3": 3,
+      "p4": 5
+     }
+    }
+   ],
+   "version": 154,
+   "createdAt": 1777042800000,
+   "finishedAt": 1777042800000
+  },
+  "tokens": {
+   "guest:demo-merlin-21": "p1",
+   "guest:demo-gandalf-21": "p2",
+   "guest:demo-dresden-21": "p3",
+   "guest:demo-sabrina-21": "p4"
+  },
+  "updatedAt": 1777042800000
+ },
+ {
+  "state": {
+   "id": "00000000-0000-4000-8000-000000000002",
+   "code": "HS02",
+   "phase": "finished",
+   "bidMode": "secret",
+   "players": [
+    {
+     "id": "p1",
+     "name": "Merlin",
+     "seat": 0,
+     "isHost": true,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p2",
+     "name": "Gandalf",
+     "seat": 1,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p3",
+     "name": "Dresden",
+     "seat": 2,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p4",
+     "name": "Sabrina",
+     "seat": 3,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+    }
+   ],
+   "seq": 4,
+   "initialDealerId": "p1",
+   "totalRounds": 15,
+   "currentRound": 15,
+   "rounds": [
+    {
+     "round": 1,
+     "dealerId": "p1",
+     "trump": "hearts",
+     "bids": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 0,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 0,
+      "p4": 0
+     }
+    },
+    {
+     "round": 2,
+     "dealerId": "p2",
+     "trump": "spades",
+     "bids": {
+      "p1": 1,
+      "p2": 1,
+      "p3": 1,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 1,
+      "p4": 1
+     }
+    },
+    {
+     "round": 3,
+     "dealerId": "p3",
+     "trump": "clubs",
+     "bids": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 3,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 2,
+      "p4": 0
+     }
+    },
+    {
+     "round": 4,
+     "dealerId": "p4",
+     "trump": "clubs",
+     "bids": {
+      "p1": 2,
+      "p2": 0,
+      "p3": 2,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 1,
+      "p4": 2
+     }
+    },
+    {
+     "round": 5,
+     "dealerId": "p1",
+     "trump": "clubs",
+     "bids": {
+      "p1": 2,
+      "p2": 0,
+      "p3": 1,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 0,
+      "p3": 2,
+      "p4": 1
+     }
+    },
+    {
+     "round": 6,
+     "dealerId": "p2",
+     "trump": "hearts",
+     "bids": {
+      "p1": 0,
+      "p2": 4,
+      "p3": 3,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 3,
+      "p3": 2,
+      "p4": 1
+     }
+    },
+    {
+     "round": 7,
+     "dealerId": "p3",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 2,
+      "p2": 0,
+      "p3": 2,
+      "p4": 4
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 0,
+      "p3": 2,
+      "p4": 3
+     }
+    },
+    {
+     "round": 8,
+     "dealerId": "p4",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 2,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 2,
+      "p3": 2,
+      "p4": 1
+     }
+    },
+    {
+     "round": 9,
+     "dealerId": "p1",
+     "trump": "clubs",
+     "bids": {
+      "p1": 4,
+      "p2": 2,
+      "p3": 2,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 2,
+      "p3": 2,
+      "p4": 2
+     }
+    },
+    {
+     "round": 10,
+     "dealerId": "p2",
+     "trump": "spades",
+     "bids": {
+      "p1": 2,
+      "p2": 4,
+      "p3": 3,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 4,
+      "p3": 3,
+      "p4": 2
+     }
+    },
+    {
+     "round": 11,
+     "dealerId": "p3",
+     "trump": "spades",
+     "bids": {
+      "p1": 4,
+      "p2": 4,
+      "p3": 3,
+      "p4": 4
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 3,
+      "p3": 2,
+      "p4": 3
+     }
+    },
+    {
+     "round": 12,
+     "dealerId": "p4",
+     "trump": "spades",
+     "bids": {
+      "p1": 3,
+      "p2": 2,
+      "p3": 4,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 2,
+      "p3": 4,
+      "p4": 3
+     }
+    },
+    {
+     "round": 13,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 6,
+      "p2": 2,
+      "p3": 1,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 7,
+      "p2": 2,
+      "p3": 1,
+      "p4": 3
+     }
+    },
+    {
+     "round": 14,
+     "dealerId": "p2",
+     "trump": "hearts",
+     "bids": {
+      "p1": 5,
+      "p2": 5,
+      "p3": 5,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 4,
+      "p3": 6,
+      "p4": 0
+     }
+    },
+    {
+     "round": 15,
+     "dealerId": "p3",
+     "trump": "none",
+     "bids": {
+      "p1": 5,
+      "p2": 7,
+      "p3": 2,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 6,
+      "p2": 7,
+      "p3": 1,
+      "p4": 1
+     }
+    }
+   ],
+   "version": 154,
+   "createdAt": 1772118000000,
+   "finishedAt": 1772118000000
+  },
+  "tokens": {
+   "guest:demo-merlin-21": "p1",
+   "guest:demo-gandalf-21": "p2",
+   "guest:demo-dresden-21": "p3",
+   "guest:demo-sabrina-21": "p4"
+  },
+  "updatedAt": 1772118000000
+ },
+ {
+  "state": {
+   "id": "00000000-0000-4000-8000-000000000003",
+   "code": "HS03",
+   "phase": "finished",
+   "bidMode": "secret",
+   "players": [
+    {
+     "id": "p1",
+     "name": "Merlin",
+     "seat": 0,
+     "isHost": true,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p2",
+     "name": "Gandalf",
+     "seat": 1,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p3",
+     "name": "Dresden",
+     "seat": 2,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p4",
+     "name": "Sabrina",
+     "seat": 3,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+    }
+   ],
+   "seq": 4,
+   "initialDealerId": "p1",
+   "totalRounds": 15,
+   "currentRound": 15,
+   "rounds": [
+    {
+     "round": 1,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 1,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 0,
+      "p4": 0
+     }
+    },
+    {
+     "round": 2,
+     "dealerId": "p2",
+     "trump": "spades",
+     "bids": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 1,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 1,
+      "p4": 1
+     }
+    },
+    {
+     "round": 3,
+     "dealerId": "p3",
+     "trump": "hearts",
+     "bids": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 3,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 2,
+      "p4": 0
+     }
+    },
+    {
+     "round": 4,
+     "dealerId": "p4",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 2,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 2,
+      "p4": 1
+     }
+    },
+    {
+     "round": 5,
+     "dealerId": "p1",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 0,
+      "p2": 2,
+      "p3": 0,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 2,
+      "p3": 1,
+      "p4": 2
+     }
+    },
+    {
+     "round": 6,
+     "dealerId": "p2",
+     "trump": "spades",
+     "bids": {
+      "p1": 2,
+      "p2": 0,
+      "p3": 3,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 3,
+      "p4": 0
+     }
+    },
+    {
+     "round": 7,
+     "dealerId": "p3",
+     "trump": "hearts",
+     "bids": {
+      "p1": 2,
+      "p2": 3,
+      "p3": 3,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 3,
+      "p4": 0
+     }
+    },
+    {
+     "round": 8,
+     "dealerId": "p4",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 3,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 3,
+      "p4": 1
+     }
+    },
+    {
+     "round": 9,
+     "dealerId": "p1",
+     "trump": "clubs",
+     "bids": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 5,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 5,
+      "p4": 1
+     }
+    },
+    {
+     "round": 10,
+     "dealerId": "p2",
+     "trump": "hearts",
+     "bids": {
+      "p1": 5,
+      "p2": 1,
+      "p3": 0,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 6,
+      "p2": 2,
+      "p3": 0,
+      "p4": 2
+     }
+    },
+    {
+     "round": 11,
+     "dealerId": "p3",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 1,
+      "p2": 3,
+      "p3": 2,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 4,
+      "p3": 3,
+      "p4": 3
+     }
+    },
+    {
+     "round": 12,
+     "dealerId": "p4",
+     "trump": "spades",
+     "bids": {
+      "p1": 2,
+      "p2": 0,
+      "p3": 5,
+      "p4": 4
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 1,
+      "p3": 5,
+      "p4": 3
+     }
+    },
+    {
+     "round": 13,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 0,
+      "p2": 4,
+      "p3": 7,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 4,
+      "p3": 6,
+      "p4": 2
+     }
+    },
+    {
+     "round": 14,
+     "dealerId": "p2",
+     "trump": "clubs",
+     "bids": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 2,
+      "p4": 9
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 2,
+      "p4": 9
+     }
+    },
+    {
+     "round": 15,
+     "dealerId": "p3",
+     "trump": "none",
+     "bids": {
+      "p1": 2,
+      "p2": 6,
+      "p3": 3,
+      "p4": 6
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 5,
+      "p3": 3,
+      "p4": 5
+     }
+    }
+   ],
+   "version": 154,
+   "createdAt": 1767106800000,
+   "finishedAt": 1767106800000
+  },
+  "tokens": {
+   "guest:demo-merlin-21": "p1",
+   "guest:demo-gandalf-21": "p2",
+   "guest:demo-dresden-21": "p3",
+   "guest:demo-sabrina-21": "p4"
+  },
+  "updatedAt": 1767106800000
+ },
+ {
+  "state": {
+   "id": "00000000-0000-4000-8000-000000000004",
+   "code": "HS04",
+   "phase": "finished",
+   "bidMode": "secret",
+   "players": [
+    {
+     "id": "p1",
+     "name": "Merlin",
+     "seat": 0,
+     "isHost": true,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p2",
+     "name": "Gandalf",
+     "seat": 1,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p3",
+     "name": "Dresden",
+     "seat": 2,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p4",
+     "name": "Sabrina",
+     "seat": 3,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+    }
+   ],
+   "seq": 4,
+   "initialDealerId": "p1",
+   "totalRounds": 15,
+   "currentRound": 15,
+   "rounds": [
+    {
+     "round": 1,
+     "dealerId": "p1",
+     "trump": "clubs",
+     "bids": {
+      "p1": 1,
+      "p2": 1,
+      "p3": 1,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 0,
+      "p4": 0
+     }
+    },
+    {
+     "round": 2,
+     "dealerId": "p2",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 0,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 0,
+      "p4": 1
+     }
+    },
+    {
+     "round": 3,
+     "dealerId": "p3",
+     "trump": "clubs",
+     "bids": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 1,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 1,
+      "p4": 2
+     }
+    },
+    {
+     "round": 4,
+     "dealerId": "p4",
+     "trump": "hearts",
+     "bids": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 1,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 2,
+      "p4": 1
+     }
+    },
+    {
+     "round": 5,
+     "dealerId": "p1",
+     "trump": "clubs",
+     "bids": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 1,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 2,
+      "p4": 0
+     }
+    },
+    {
+     "round": 6,
+     "dealerId": "p2",
+     "trump": "clubs",
+     "bids": {
+      "p1": 0,
+      "p2": 2,
+      "p3": 4,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 1,
+      "p3": 4,
+      "p4": 0
+     }
+    },
+    {
+     "round": 7,
+     "dealerId": "p3",
+     "trump": "hearts",
+     "bids": {
+      "p1": 1,
+      "p2": 1,
+      "p3": 1,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 2,
+      "p4": 2
+     }
+    },
+    {
+     "round": 8,
+     "dealerId": "p4",
+     "trump": "clubs",
+     "bids": {
+      "p1": 3,
+      "p2": 2,
+      "p3": 3,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 2,
+      "p4": 2
+     }
+    },
+    {
+     "round": 9,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 4,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 4,
+      "p4": 2
+     }
+    },
+    {
+     "round": 10,
+     "dealerId": "p2",
+     "trump": "hearts",
+     "bids": {
+      "p1": 4,
+      "p2": 1,
+      "p3": 1,
+      "p4": 4
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 2,
+      "p3": 1,
+      "p4": 3
+     }
+    },
+    {
+     "round": 11,
+     "dealerId": "p3",
+     "trump": "clubs",
+     "bids": {
+      "p1": 6,
+      "p2": 0,
+      "p3": 2,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 5,
+      "p2": 1,
+      "p3": 3,
+      "p4": 2
+     }
+    },
+    {
+     "round": 12,
+     "dealerId": "p4",
+     "trump": "spades",
+     "bids": {
+      "p1": 0,
+      "p2": 2,
+      "p3": 4,
+      "p4": 5
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 4,
+      "p4": 5
+     }
+    },
+    {
+     "round": 13,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 4,
+      "p2": 6,
+      "p3": 0,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 5,
+      "p3": 1,
+      "p4": 3
+     }
+    },
+    {
+     "round": 14,
+     "dealerId": "p2",
+     "trump": "clubs",
+     "bids": {
+      "p1": 2,
+      "p2": 3,
+      "p3": 5,
+      "p4": 4
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 3,
+      "p3": 5,
+      "p4": 3
+     }
+    },
+    {
+     "round": 15,
+     "dealerId": "p3",
+     "trump": "none",
+     "bids": {
+      "p1": 4,
+      "p2": 4,
+      "p3": 5,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 5,
+      "p3": 4,
+      "p4": 2
+     }
+    }
+   ],
+   "version": 154,
+   "createdAt": 1762182000000,
+   "finishedAt": 1762182000000
+  },
+  "tokens": {
+   "guest:demo-merlin-21": "p1",
+   "guest:demo-gandalf-21": "p2",
+   "guest:demo-dresden-21": "p3",
+   "guest:demo-sabrina-21": "p4"
+  },
+  "updatedAt": 1762182000000
+ },
+ {
+  "state": {
+   "id": "00000000-0000-4000-8000-000000000005",
+   "code": "HS05",
+   "phase": "finished",
+   "bidMode": "secret",
+   "players": [
+    {
+     "id": "p1",
+     "name": "Merlin",
+     "seat": 0,
+     "isHost": true,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p2",
+     "name": "Gandalf",
+     "seat": 1,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p3",
+     "name": "Dresden",
+     "seat": 2,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p4",
+     "name": "Sabrina",
+     "seat": 3,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+    }
+   ],
+   "seq": 4,
+   "initialDealerId": "p1",
+   "totalRounds": 15,
+   "currentRound": 15,
+   "rounds": [
+    {
+     "round": 1,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 1,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 0,
+      "p4": 1
+     }
+    },
+    {
+     "round": 2,
+     "dealerId": "p2",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 0,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 1,
+      "p3": 0,
+      "p4": 0
+     }
+    },
+    {
+     "round": 3,
+     "dealerId": "p3",
+     "trump": "clubs",
+     "bids": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 3,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 2,
+      "p4": 0
+     }
+    },
+    {
+     "round": 4,
+     "dealerId": "p4",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 3,
+      "p2": 0,
+      "p3": 0,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 0,
+      "p3": 0,
+      "p4": 1
+     }
+    },
+    {
+     "round": 5,
+     "dealerId": "p1",
+     "trump": "hearts",
+     "bids": {
+      "p1": 1,
+      "p2": 3,
+      "p3": 1,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 1,
+      "p4": 1
+     }
+    },
+    {
+     "round": 6,
+     "dealerId": "p2",
+     "trump": "hearts",
+     "bids": {
+      "p1": 3,
+      "p2": 1,
+      "p3": 1,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 1,
+      "p3": 0,
+      "p4": 2
+     }
+    },
+    {
+     "round": 7,
+     "dealerId": "p3",
+     "trump": "spades",
+     "bids": {
+      "p1": 1,
+      "p2": 3,
+      "p3": 3,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 2,
+      "p4": 2
+     }
+    },
+    {
+     "round": 8,
+     "dealerId": "p4",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 6,
+      "p2": 2,
+      "p3": 2,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 5,
+      "p2": 1,
+      "p3": 1,
+      "p4": 1
+     }
+    },
+    {
+     "round": 9,
+     "dealerId": "p1",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 1,
+      "p4": 4
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 2,
+      "p4": 4
+     }
+    },
+    {
+     "round": 10,
+     "dealerId": "p2",
+     "trump": "spades",
+     "bids": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 5,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 5,
+      "p4": 2
+     }
+    },
+    {
+     "round": 11,
+     "dealerId": "p3",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 3,
+      "p2": 7,
+      "p3": 2,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 6,
+      "p3": 2,
+      "p4": 1
+     }
+    },
+    {
+     "round": 12,
+     "dealerId": "p4",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 3,
+      "p2": 6,
+      "p3": 3,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 7,
+      "p3": 2,
+      "p4": 0
+     }
+    },
+    {
+     "round": 13,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 1,
+      "p2": 3,
+      "p3": 7,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 7,
+      "p4": 2
+     }
+    },
+    {
+     "round": 14,
+     "dealerId": "p2",
+     "trump": "clubs",
+     "bids": {
+      "p1": 5,
+      "p2": 3,
+      "p3": 3,
+      "p4": 5
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 3,
+      "p3": 2,
+      "p4": 5
+     }
+    },
+    {
+     "round": 15,
+     "dealerId": "p3",
+     "trump": "none",
+     "bids": {
+      "p1": 3,
+      "p2": 5,
+      "p3": 1,
+      "p4": 5
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 5,
+      "p3": 2,
+      "p4": 6
+     }
+    }
+   ],
+   "version": 154,
+   "createdAt": 1757170800000,
+   "finishedAt": 1757170800000
+  },
+  "tokens": {
+   "guest:demo-merlin-21": "p1",
+   "guest:demo-gandalf-21": "p2",
+   "guest:demo-dresden-21": "p3",
+   "guest:demo-sabrina-21": "p4"
+  },
+  "updatedAt": 1757170800000
+ },
+ {
+  "state": {
+   "id": "00000000-0000-4000-8000-000000000006",
+   "code": "HS06",
+   "phase": "finished",
+   "bidMode": "secret",
+   "players": [
+    {
+     "id": "p1",
+     "name": "Merlin",
+     "seat": 0,
+     "isHost": true,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p2",
+     "name": "Gandalf",
+     "seat": 1,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p3",
+     "name": "Dresden",
+     "seat": 2,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p4",
+     "name": "Sabrina",
+     "seat": 3,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+    }
+   ],
+   "seq": 4,
+   "initialDealerId": "p1",
+   "totalRounds": 15,
+   "currentRound": 15,
+   "rounds": [
+    {
+     "round": 1,
+     "dealerId": "p1",
+     "trump": "clubs",
+     "bids": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 1,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 1,
+      "p4": 0
+     }
+    },
+    {
+     "round": 2,
+     "dealerId": "p2",
+     "trump": "hearts",
+     "bids": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 2,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 2,
+      "p4": 0
+     }
+    },
+    {
+     "round": 3,
+     "dealerId": "p3",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 0,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 0,
+      "p4": 3
+     }
+    },
+    {
+     "round": 4,
+     "dealerId": "p4",
+     "trump": "clubs",
+     "bids": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 0,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 0,
+      "p3": 1,
+      "p4": 1
+     }
+    },
+    {
+     "round": 5,
+     "dealerId": "p1",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 0,
+      "p2": 2,
+      "p3": 0,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 2,
+      "p3": 1,
+      "p4": 2
+     }
+    },
+    {
+     "round": 6,
+     "dealerId": "p2",
+     "trump": "spades",
+     "bids": {
+      "p1": 2,
+      "p2": 0,
+      "p3": 3,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 3,
+      "p4": 0
+     }
+    },
+    {
+     "round": 7,
+     "dealerId": "p3",
+     "trump": "spades",
+     "bids": {
+      "p1": 3,
+      "p2": 2,
+      "p3": 0,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 1,
+      "p3": 1,
+      "p4": 2
+     }
+    },
+    {
+     "round": 8,
+     "dealerId": "p4",
+     "trump": "hearts",
+     "bids": {
+      "p1": 1,
+      "p2": 1,
+      "p3": 1,
+      "p4": 4
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 1,
+      "p4": 3
+     }
+    },
+    {
+     "round": 9,
+     "dealerId": "p1",
+     "trump": "clubs",
+     "bids": {
+      "p1": 2,
+      "p2": 4,
+      "p3": 3,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 4,
+      "p3": 3,
+      "p4": 0
+     }
+    },
+    {
+     "round": 10,
+     "dealerId": "p2",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 3,
+      "p4": 5
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 2,
+      "p4": 5
+     }
+    },
+    {
+     "round": 11,
+     "dealerId": "p3",
+     "trump": "hearts",
+     "bids": {
+      "p1": 3,
+      "p2": 4,
+      "p3": 1,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 5,
+      "p3": 1,
+      "p4": 1
+     }
+    },
+    {
+     "round": 12,
+     "dealerId": "p4",
+     "trump": "hearts",
+     "bids": {
+      "p1": 2,
+      "p2": 4,
+      "p3": 1,
+      "p4": 6
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 3,
+      "p3": 1,
+      "p4": 6
+     }
+    },
+    {
+     "round": 13,
+     "dealerId": "p1",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 1,
+      "p2": 3,
+      "p3": 1,
+      "p4": 8
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 2,
+      "p4": 7
+     }
+    },
+    {
+     "round": 14,
+     "dealerId": "p2",
+     "trump": "hearts",
+     "bids": {
+      "p1": 4,
+      "p2": 2,
+      "p3": 4,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 3,
+      "p3": 5,
+      "p4": 2
+     }
+    },
+    {
+     "round": 15,
+     "dealerId": "p3",
+     "trump": "none",
+     "bids": {
+      "p1": 6,
+      "p2": 3,
+      "p3": 3,
+      "p4": 4
+     },
+     "tricks": {
+      "p1": 5,
+      "p2": 3,
+      "p3": 2,
+      "p4": 5
+     }
+    }
+   ],
+   "version": 154,
+   "createdAt": 1752246000000,
+   "finishedAt": 1752246000000
+  },
+  "tokens": {
+   "guest:demo-merlin-21": "p1",
+   "guest:demo-gandalf-21": "p2",
+   "guest:demo-dresden-21": "p3",
+   "guest:demo-sabrina-21": "p4"
+  },
+  "updatedAt": 1752246000000
+ },
+ {
+  "state": {
+   "id": "00000000-0000-4000-8000-000000000007",
+   "code": "HS07",
+   "phase": "finished",
+   "bidMode": "secret",
+   "players": [
+    {
+     "id": "p1",
+     "name": "Merlin",
+     "seat": 0,
+     "isHost": true,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p2",
+     "name": "Gandalf",
+     "seat": 1,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p3",
+     "name": "Dresden",
+     "seat": 2,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p4",
+     "name": "Sabrina",
+     "seat": 3,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+    }
+   ],
+   "seq": 4,
+   "initialDealerId": "p1",
+   "totalRounds": 15,
+   "currentRound": 15,
+   "rounds": [
+    {
+     "round": 1,
+     "dealerId": "p1",
+     "trump": "hearts",
+     "bids": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 0,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 0,
+      "p4": 1
+     }
+    },
+    {
+     "round": 2,
+     "dealerId": "p2",
+     "trump": "spades",
+     "bids": {
+      "p1": 1,
+      "p2": 1,
+      "p3": 0,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 1,
+      "p4": 0
+     }
+    },
+    {
+     "round": 3,
+     "dealerId": "p3",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 3,
+      "p2": 0,
+      "p3": 0,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 0,
+      "p4": 0
+     }
+    },
+    {
+     "round": 4,
+     "dealerId": "p4",
+     "trump": "spades",
+     "bids": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 0,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 0,
+      "p4": 1
+     }
+    },
+    {
+     "round": 5,
+     "dealerId": "p1",
+     "trump": "clubs",
+     "bids": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 2,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 2,
+      "p4": 3
+     }
+    },
+    {
+     "round": 6,
+     "dealerId": "p2",
+     "trump": "spades",
+     "bids": {
+      "p1": 1,
+      "p2": 3,
+      "p3": 1,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 3,
+      "p3": 1,
+      "p4": 0
+     }
+    },
+    {
+     "round": 7,
+     "dealerId": "p3",
+     "trump": "spades",
+     "bids": {
+      "p1": 0,
+      "p2": 4,
+      "p3": 1,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 3,
+      "p3": 1,
+      "p4": 2
+     }
+    },
+    {
+     "round": 8,
+     "dealerId": "p4",
+     "trump": "spades",
+     "bids": {
+      "p1": 4,
+      "p2": 1,
+      "p3": 1,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 1,
+      "p3": 1,
+      "p4": 2
+     }
+    },
+    {
+     "round": 9,
+     "dealerId": "p1",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 4,
+      "p2": 2,
+      "p3": 3,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 3,
+      "p3": 2,
+      "p4": 1
+     }
+    },
+    {
+     "round": 10,
+     "dealerId": "p2",
+     "trump": "hearts",
+     "bids": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 6,
+      "p4": 4
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 6,
+      "p4": 3
+     }
+    },
+    {
+     "round": 11,
+     "dealerId": "p3",
+     "trump": "hearts",
+     "bids": {
+      "p1": 4,
+      "p2": 3,
+      "p3": 3,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 3,
+      "p3": 3,
+      "p4": 2
+     }
+    },
+    {
+     "round": 12,
+     "dealerId": "p4",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 2,
+      "p2": 4,
+      "p3": 3,
+      "p4": 5
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 3,
+      "p3": 3,
+      "p4": 4
+     }
+    },
+    {
+     "round": 13,
+     "dealerId": "p1",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 3,
+      "p2": 2,
+      "p3": 7,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 2,
+      "p3": 6,
+      "p4": 2
+     }
+    },
+    {
+     "round": 14,
+     "dealerId": "p2",
+     "trump": "spades",
+     "bids": {
+      "p1": 4,
+      "p2": 4,
+      "p3": 3,
+      "p4": 5
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 3,
+      "p3": 2,
+      "p4": 5
+     }
+    },
+    {
+     "round": 15,
+     "dealerId": "p3",
+     "trump": "none",
+     "bids": {
+      "p1": 2,
+      "p2": 2,
+      "p3": 3,
+      "p4": 5
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 2,
+      "p3": 4,
+      "p4": 6
+     }
+    }
+   ],
+   "version": 154,
+   "createdAt": 1747234800000,
+   "finishedAt": 1747234800000
+  },
+  "tokens": {
+   "guest:demo-merlin-21": "p1",
+   "guest:demo-gandalf-21": "p2",
+   "guest:demo-dresden-21": "p3",
+   "guest:demo-sabrina-21": "p4"
+  },
+  "updatedAt": 1747234800000
+ },
+ {
+  "state": {
+   "id": "00000000-0000-4000-8000-000000000008",
+   "code": "HS08",
+   "phase": "finished",
+   "bidMode": "secret",
+   "players": [
+    {
+     "id": "p1",
+     "name": "Merlin",
+     "seat": 0,
+     "isHost": true,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p2",
+     "name": "Gandalf",
+     "seat": 1,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p3",
+     "name": "Dresden",
+     "seat": 2,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p4",
+     "name": "Sabrina",
+     "seat": 3,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+    }
+   ],
+   "seq": 4,
+   "initialDealerId": "p1",
+   "totalRounds": 15,
+   "currentRound": 15,
+   "rounds": [
+    {
+     "round": 1,
+     "dealerId": "p1",
+     "trump": "hearts",
+     "bids": {
+      "p1": 1,
+      "p2": 1,
+      "p3": 0,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 0,
+      "p4": 0
+     }
+    },
+    {
+     "round": 2,
+     "dealerId": "p2",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 1,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 1,
+      "p4": 1
+     }
+    },
+    {
+     "round": 3,
+     "dealerId": "p3",
+     "trump": "spades",
+     "bids": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 0,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 1,
+      "p4": 1
+     }
+    },
+    {
+     "round": 4,
+     "dealerId": "p4",
+     "trump": "spades",
+     "bids": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 0,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 1,
+      "p4": 2
+     }
+    },
+    {
+     "round": 5,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 0,
+      "p2": 3,
+      "p3": 2,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 2,
+      "p4": 0
+     }
+    },
+    {
+     "round": 6,
+     "dealerId": "p2",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 4,
+      "p2": 0,
+      "p3": 2,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 0,
+      "p3": 2,
+      "p4": 0
+     }
+    },
+    {
+     "round": 7,
+     "dealerId": "p3",
+     "trump": "spades",
+     "bids": {
+      "p1": 2,
+      "p2": 0,
+      "p3": 5,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 4,
+      "p4": 2
+     }
+    },
+    {
+     "round": 8,
+     "dealerId": "p4",
+     "trump": "hearts",
+     "bids": {
+      "p1": 4,
+      "p2": 3,
+      "p3": 1,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 3,
+      "p3": 1,
+      "p4": 0
+     }
+    },
+    {
+     "round": 9,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 1,
+      "p2": 4,
+      "p3": 3,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 4,
+      "p3": 3,
+      "p4": 2
+     }
+    },
+    {
+     "round": 10,
+     "dealerId": "p2",
+     "trump": "spades",
+     "bids": {
+      "p1": 3,
+      "p2": 4,
+      "p3": 1,
+      "p4": 4
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 3,
+      "p3": 1,
+      "p4": 4
+     }
+    },
+    {
+     "round": 11,
+     "dealerId": "p3",
+     "trump": "hearts",
+     "bids": {
+      "p1": 6,
+      "p2": 1,
+      "p3": 2,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 6,
+      "p2": 2,
+      "p3": 2,
+      "p4": 1
+     }
+    },
+    {
+     "round": 12,
+     "dealerId": "p4",
+     "trump": "hearts",
+     "bids": {
+      "p1": 6,
+      "p2": 1,
+      "p3": 0,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 7,
+      "p2": 2,
+      "p3": 1,
+      "p4": 2
+     }
+    },
+    {
+     "round": 13,
+     "dealerId": "p1",
+     "trump": "hearts",
+     "bids": {
+      "p1": 5,
+      "p2": 4,
+      "p3": 4,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 4,
+      "p3": 3,
+      "p4": 2
+     }
+    },
+    {
+     "round": 14,
+     "dealerId": "p2",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 7,
+      "p2": 3,
+      "p3": 1,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 6,
+      "p2": 4,
+      "p3": 1,
+      "p4": 3
+     }
+    },
+    {
+     "round": 15,
+     "dealerId": "p3",
+     "trump": "none",
+     "bids": {
+      "p1": 2,
+      "p2": 5,
+      "p3": 4,
+      "p4": 6
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 4,
+      "p3": 4,
+      "p4": 5
+     }
+    }
+   ],
+   "version": 154,
+   "createdAt": 1742310000000,
+   "finishedAt": 1742310000000
+  },
+  "tokens": {
+   "guest:demo-merlin-21": "p1",
+   "guest:demo-gandalf-21": "p2",
+   "guest:demo-dresden-21": "p3",
+   "guest:demo-sabrina-21": "p4"
+  },
+  "updatedAt": 1742310000000
+ },
+ {
+  "state": {
+   "id": "00000000-0000-4000-8000-000000000009",
+   "code": "HS09",
+   "phase": "finished",
+   "bidMode": "secret",
+   "players": [
+    {
+     "id": "p1",
+     "name": "Merlin",
+     "seat": 0,
+     "isHost": true,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p2",
+     "name": "Gandalf",
+     "seat": 1,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p3",
+     "name": "Dresden",
+     "seat": 2,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p4",
+     "name": "Sabrina",
+     "seat": 3,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+    }
+   ],
+   "seq": 4,
+   "initialDealerId": "p1",
+   "totalRounds": 15,
+   "currentRound": 15,
+   "rounds": [
+    {
+     "round": 1,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 1,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 1,
+      "p4": 0
+     }
+    },
+    {
+     "round": 2,
+     "dealerId": "p2",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 0,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 0,
+      "p4": 1
+     }
+    },
+    {
+     "round": 3,
+     "dealerId": "p3",
+     "trump": "hearts",
+     "bids": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 0,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 0,
+      "p4": 3
+     }
+    },
+    {
+     "round": 4,
+     "dealerId": "p4",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 1,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 2,
+      "p4": 2
+     }
+    },
+    {
+     "round": 5,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 3,
+      "p2": 0,
+      "p3": 2,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 0,
+      "p3": 2,
+      "p4": 0
+     }
+    },
+    {
+     "round": 6,
+     "dealerId": "p2",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 4,
+      "p2": 0,
+      "p3": 0,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 1,
+      "p3": 0,
+      "p4": 2
+     }
+    },
+    {
+     "round": 7,
+     "dealerId": "p3",
+     "trump": "spades",
+     "bids": {
+      "p1": 0,
+      "p2": 3,
+      "p3": 3,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 3,
+      "p3": 2,
+      "p4": 2
+     }
+    },
+    {
+     "round": 8,
+     "dealerId": "p4",
+     "trump": "clubs",
+     "bids": {
+      "p1": 3,
+      "p2": 4,
+      "p3": 2,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 3,
+      "p3": 1,
+      "p4": 1
+     }
+    },
+    {
+     "round": 9,
+     "dealerId": "p1",
+     "trump": "hearts",
+     "bids": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 4,
+      "p4": 4
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 1,
+      "p3": 3,
+      "p4": 4
+     }
+    },
+    {
+     "round": 10,
+     "dealerId": "p2",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 2,
+      "p2": 5,
+      "p3": 4,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 5,
+      "p3": 4,
+      "p4": 0
+     }
+    },
+    {
+     "round": 11,
+     "dealerId": "p3",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 1,
+      "p4": 6
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 2,
+      "p4": 6
+     }
+    },
+    {
+     "round": 12,
+     "dealerId": "p4",
+     "trump": "clubs",
+     "bids": {
+      "p1": 3,
+      "p2": 6,
+      "p3": 2,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 6,
+      "p3": 1,
+      "p4": 3
+     }
+    },
+    {
+     "round": 13,
+     "dealerId": "p1",
+     "trump": "clubs",
+     "bids": {
+      "p1": 2,
+      "p2": 5,
+      "p3": 4,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 4,
+      "p3": 5,
+      "p4": 2
+     }
+    },
+    {
+     "round": 14,
+     "dealerId": "p2",
+     "trump": "spades",
+     "bids": {
+      "p1": 3,
+      "p2": 1,
+      "p3": 6,
+      "p4": 6
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 0,
+      "p3": 5,
+      "p4": 6
+     }
+    },
+    {
+     "round": 15,
+     "dealerId": "p3",
+     "trump": "none",
+     "bids": {
+      "p1": 2,
+      "p2": 7,
+      "p3": 2,
+      "p4": 5
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 7,
+      "p3": 2,
+      "p4": 5
+     }
+    }
+   ],
+   "version": 154,
+   "createdAt": 1737298800000,
+   "finishedAt": 1737298800000
+  },
+  "tokens": {
+   "guest:demo-merlin-21": "p1",
+   "guest:demo-gandalf-21": "p2",
+   "guest:demo-dresden-21": "p3",
+   "guest:demo-sabrina-21": "p4"
+  },
+  "updatedAt": 1737298800000
+ },
+ {
+  "state": {
+   "id": "00000000-0000-4000-8000-000000000010",
+   "code": "HS10",
+   "phase": "finished",
+   "bidMode": "secret",
+   "players": [
+    {
+     "id": "p1",
+     "name": "Merlin",
+     "seat": 0,
+     "isHost": true,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p2",
+     "name": "Gandalf",
+     "seat": 1,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p3",
+     "name": "Dresden",
+     "seat": 2,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p4",
+     "name": "Sabrina",
+     "seat": 3,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+    }
+   ],
+   "seq": 4,
+   "initialDealerId": "p1",
+   "totalRounds": 15,
+   "currentRound": 15,
+   "rounds": [
+    {
+     "round": 1,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 0,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 0,
+      "p4": 0
+     }
+    },
+    {
+     "round": 2,
+     "dealerId": "p2",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 0,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 0,
+      "p4": 1
+     }
+    },
+    {
+     "round": 3,
+     "dealerId": "p3",
+     "trump": "spades",
+     "bids": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 1,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 0,
+      "p4": 0
+     }
+    },
+    {
+     "round": 4,
+     "dealerId": "p4",
+     "trump": "hearts",
+     "bids": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 2,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 1,
+      "p4": 2
+     }
+    },
+    {
+     "round": 5,
+     "dealerId": "p1",
+     "trump": "clubs",
+     "bids": {
+      "p1": 2,
+      "p2": 0,
+      "p3": 2,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 0,
+      "p3": 2,
+      "p4": 1
+     }
+    },
+    {
+     "round": 6,
+     "dealerId": "p2",
+     "trump": "hearts",
+     "bids": {
+      "p1": 3,
+      "p2": 0,
+      "p3": 1,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 1,
+      "p3": 1,
+      "p4": 1
+     }
+    },
+    {
+     "round": 7,
+     "dealerId": "p3",
+     "trump": "hearts",
+     "bids": {
+      "p1": 3,
+      "p2": 0,
+      "p3": 2,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 0,
+      "p3": 2,
+      "p4": 2
+     }
+    },
+    {
+     "round": 8,
+     "dealerId": "p4",
+     "trump": "hearts",
+     "bids": {
+      "p1": 1,
+      "p2": 4,
+      "p3": 2,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 3,
+      "p3": 3,
+      "p4": 1
+     }
+    },
+    {
+     "round": 9,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 2,
+      "p2": 4,
+      "p3": 2,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 4,
+      "p3": 2,
+      "p4": 1
+     }
+    },
+    {
+     "round": 10,
+     "dealerId": "p2",
+     "trump": "hearts",
+     "bids": {
+      "p1": 3,
+      "p2": 3,
+      "p3": 2,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 4,
+      "p3": 3,
+      "p4": 0
+     }
+    },
+    {
+     "round": 11,
+     "dealerId": "p3",
+     "trump": "hearts",
+     "bids": {
+      "p1": 5,
+      "p2": 1,
+      "p3": 2,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 2,
+      "p3": 2,
+      "p4": 3
+     }
+    },
+    {
+     "round": 12,
+     "dealerId": "p4",
+     "trump": "hearts",
+     "bids": {
+      "p1": 3,
+      "p2": 3,
+      "p3": 6,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 3,
+      "p3": 5,
+      "p4": 2
+     }
+    },
+    {
+     "round": 13,
+     "dealerId": "p1",
+     "trump": "hearts",
+     "bids": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 4,
+      "p4": 9
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 1,
+      "p3": 3,
+      "p4": 8
+     }
+    },
+    {
+     "round": 14,
+     "dealerId": "p2",
+     "trump": "hearts",
+     "bids": {
+      "p1": 1,
+      "p2": 5,
+      "p3": 4,
+      "p4": 6
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 5,
+      "p3": 3,
+      "p4": 5
+     }
+    },
+    {
+     "round": 15,
+     "dealerId": "p3",
+     "trump": "none",
+     "bids": {
+      "p1": 9,
+      "p2": 4,
+      "p3": 2,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 8,
+      "p2": 5,
+      "p3": 1,
+      "p4": 1
+     }
+    }
+   ],
+   "version": 154,
+   "createdAt": 1732374000000,
+   "finishedAt": 1732374000000
+  },
+  "tokens": {
+   "guest:demo-merlin-21": "p1",
+   "guest:demo-gandalf-21": "p2",
+   "guest:demo-dresden-21": "p3",
+   "guest:demo-sabrina-21": "p4"
+  },
+  "updatedAt": 1732374000000
+ },
+ {
+  "state": {
+   "id": "00000000-0000-4000-8000-000000000011",
+   "code": "HS11",
+   "phase": "finished",
+   "bidMode": "secret",
+   "players": [
+    {
+     "id": "p1",
+     "name": "Merlin",
+     "seat": 0,
+     "isHost": true,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p2",
+     "name": "Gandalf",
+     "seat": 1,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p3",
+     "name": "Dresden",
+     "seat": 2,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p4",
+     "name": "Sabrina",
+     "seat": 3,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+    }
+   ],
+   "seq": 4,
+   "initialDealerId": "p1",
+   "totalRounds": 15,
+   "currentRound": 15,
+   "rounds": [
+    {
+     "round": 1,
+     "dealerId": "p1",
+     "trump": "clubs",
+     "bids": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 0,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 0,
+      "p4": 0
+     }
+    },
+    {
+     "round": 2,
+     "dealerId": "p2",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 0,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 1,
+      "p3": 0,
+      "p4": 0
+     }
+    },
+    {
+     "round": 3,
+     "dealerId": "p3",
+     "trump": "spades",
+     "bids": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 3,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 3,
+      "p4": 0
+     }
+    },
+    {
+     "round": 4,
+     "dealerId": "p4",
+     "trump": "hearts",
+     "bids": {
+      "p1": 3,
+      "p2": 0,
+      "p3": 2,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 0,
+      "p3": 1,
+      "p4": 0
+     }
+    },
+    {
+     "round": 5,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 0,
+      "p2": 3,
+      "p3": 1,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 1,
+      "p4": 1
+     }
+    },
+    {
+     "round": 6,
+     "dealerId": "p2",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 3,
+      "p2": 4,
+      "p3": 0,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 3,
+      "p3": 1,
+      "p4": 0
+     }
+    },
+    {
+     "round": 7,
+     "dealerId": "p3",
+     "trump": "hearts",
+     "bids": {
+      "p1": 3,
+      "p2": 3,
+      "p3": 1,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 2,
+      "p3": 0,
+      "p4": 2
+     }
+    },
+    {
+     "round": 8,
+     "dealerId": "p4",
+     "trump": "clubs",
+     "bids": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 3,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 2,
+      "p3": 2,
+      "p4": 1
+     }
+    },
+    {
+     "round": 9,
+     "dealerId": "p1",
+     "trump": "hearts",
+     "bids": {
+      "p1": 4,
+      "p2": 2,
+      "p3": 3,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 1,
+      "p3": 3,
+      "p4": 2
+     }
+    },
+    {
+     "round": 10,
+     "dealerId": "p2",
+     "trump": "clubs",
+     "bids": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 4,
+      "p4": 4
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 3,
+      "p3": 3,
+      "p4": 3
+     }
+    },
+    {
+     "round": 11,
+     "dealerId": "p3",
+     "trump": "spades",
+     "bids": {
+      "p1": 5,
+      "p2": 4,
+      "p3": 3,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 6,
+      "p2": 3,
+      "p3": 2,
+      "p4": 0
+     }
+    },
+    {
+     "round": 12,
+     "dealerId": "p4",
+     "trump": "hearts",
+     "bids": {
+      "p1": 5,
+      "p2": 4,
+      "p3": 0,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 5,
+      "p2": 4,
+      "p3": 0,
+      "p4": 3
+     }
+    },
+    {
+     "round": 13,
+     "dealerId": "p1",
+     "trump": "hearts",
+     "bids": {
+      "p1": 0,
+      "p2": 5,
+      "p3": 2,
+      "p4": 5
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 5,
+      "p3": 1,
+      "p4": 6
+     }
+    },
+    {
+     "round": 14,
+     "dealerId": "p2",
+     "trump": "clubs",
+     "bids": {
+      "p1": 4,
+      "p2": 6,
+      "p3": 2,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 6,
+      "p3": 2,
+      "p4": 2
+     }
+    },
+    {
+     "round": 15,
+     "dealerId": "p3",
+     "trump": "none",
+     "bids": {
+      "p1": 8,
+      "p2": 1,
+      "p3": 6,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": 7,
+      "p2": 0,
+      "p3": 6,
+      "p4": 2
+     }
+    }
+   ],
+   "version": 154,
+   "createdAt": 1727362800000,
+   "finishedAt": 1727362800000
+  },
+  "tokens": {
+   "guest:demo-merlin-21": "p1",
+   "guest:demo-gandalf-21": "p2",
+   "guest:demo-dresden-21": "p3",
+   "guest:demo-sabrina-21": "p4"
+  },
+  "updatedAt": 1727362800000
+ },
+ {
+  "state": {
+   "id": "00000000-0000-4000-8000-00000000ff01",
+   "code": "WZRD",
+   "phase": "finished",
+   "bidMode": "secret",
+   "players": [
+    {
+     "id": "p1",
+     "name": "Merlin",
+     "seat": 0,
+     "isHost": true,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p2",
+     "name": "Gandalf",
+     "seat": 1,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p3",
+     "name": "Dresden",
+     "seat": 2,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p4",
+     "name": "Sabrina",
+     "seat": 3,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+    }
+   ],
+   "seq": 4,
+   "initialDealerId": "p1",
+   "totalRounds": 15,
+   "currentRound": 15,
+   "rounds": [
+    {
+     "round": 1,
+     "dealerId": "p1",
+     "trump": "hearts",
+     "bids": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 1,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 0,
+      "p4": 0
+     }
+    },
+    {
+     "round": 2,
+     "dealerId": "p2",
+     "trump": "clubs",
+     "bids": {
+      "p1": 1,
+      "p2": 1,
+      "p3": 2,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 1,
+      "p4": 0
+     }
+    },
+    {
+     "round": 3,
+     "dealerId": "p3",
+     "trump": "hearts",
+     "bids": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 2,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 2,
+      "p4": 0
+     }
+    },
+    {
+     "round": 4,
+     "dealerId": "p4",
+     "trump": "clubs",
+     "bids": {
+      "p1": 2,
+      "p2": 3,
+      "p3": 1,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 2,
+      "p3": 1,
+      "p4": 0
+     }
+    },
+    {
+     "round": 5,
+     "dealerId": "p1",
+     "trump": "hearts",
+     "bids": {
+      "p1": 0,
+      "p2": 2,
+      "p3": 1,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 1,
+      "p4": 3
+     }
+    },
+    {
+     "round": 6,
+     "dealerId": "p2",
+     "trump": "clubs",
+     "bids": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 4,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 1,
+      "p3": 4,
+      "p4": 0
+     }
+    },
+    {
+     "round": 7,
+     "dealerId": "p3",
+     "trump": "clubs",
+     "bids": {
+      "p1": 3,
+      "p2": 1,
+      "p3": 2,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 1,
+      "p3": 2,
+      "p4": 1
+     }
+    },
+    {
+     "round": 8,
+     "dealerId": "p4",
+     "trump": "spades",
+     "bids": {
+      "p1": 2,
+      "p2": 5,
+      "p3": 0,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 5,
+      "p3": 0,
+      "p4": 1
+     }
+    },
+    {
+     "round": 9,
+     "dealerId": "p1",
+     "trump": "hearts",
+     "bids": {
+      "p1": 0,
+      "p2": 3,
+      "p3": 3,
+      "p4": 4
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 2,
+      "p3": 3,
+      "p4": 4
+     }
+    },
+    {
+     "round": 10,
+     "dealerId": "p2",
+     "trump": "spades",
+     "bids": {
+      "p1": 1,
+      "p2": 4,
+      "p3": 4,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 3,
+      "p3": 4,
+      "p4": 1
+     }
+    },
+    {
+     "round": 11,
+     "dealerId": "p3",
+     "trump": "clubs",
+     "bids": {
+      "p1": 2,
+      "p2": 4,
+      "p3": 2,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 4,
+      "p3": 2,
+      "p4": 3
+     }
+    },
+    {
+     "round": 12,
+     "dealerId": "p4",
+     "trump": "clubs",
+     "bids": {
+      "p1": 2,
+      "p2": 6,
+      "p3": 2,
+      "p4": 6
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 5,
+      "p3": 1,
+      "p4": 5
+     }
+    },
+    {
+     "round": 13,
+     "dealerId": "p1",
+     "trump": "spades",
+     "bids": {
+      "p1": 2,
+      "p2": 6,
+      "p3": 2,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 6,
+      "p3": 2,
+      "p4": 3
+     }
+    },
+    {
+     "round": 14,
+     "dealerId": "p2",
+     "trump": "spades",
+     "bids": {
+      "p1": 4,
+      "p2": 5,
+      "p3": 3,
+      "p4": 5
+     },
+     "tricks": {
+      "p1": 3,
+      "p2": 4,
+      "p3": 2,
+      "p4": 5
+     }
+    },
+    {
+     "round": 15,
+     "dealerId": "p3",
+     "trump": "none",
+     "bids": {
+      "p1": 4,
+      "p2": 4,
+      "p3": 2,
+      "p4": 5
+     },
+     "tricks": {
+      "p1": 4,
+      "p2": 5,
+      "p3": 1,
+      "p4": 5
+     }
+    }
+   ],
+   "version": 154,
+   "createdAt": 1783004400000,
+   "finishedAt": 1783004400000
+  },
+  "tokens": {
+   "guest:demo-merlin-21": "p1",
+   "guest:demo-gandalf-21": "p2",
+   "guest:demo-dresden-21": "p3",
+   "guest:demo-sabrina-21": "p4"
+  },
+  "updatedAt": 1783004400000
+ },
+ {
+  "state": {
+   "id": "00000000-0000-4000-8000-00000000dead",
+   "code": "DEMO",
+   "phase": "bidding",
+   "bidMode": "secret",
+   "players": [
+    {
+     "id": "p1",
+     "name": "Merlin",
+     "seat": 0,
+     "isHost": true,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p2",
+     "name": "Gandalf",
+     "seat": 1,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p3",
+     "name": "Dresden",
+     "seat": 2,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+    },
+    {
+     "id": "p4",
+     "name": "Sabrina",
+     "seat": 3,
+     "isHost": false,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+    }
+   ],
+   "seq": 4,
+   "initialDealerId": "p1",
+   "totalRounds": 15,
+   "currentRound": 7,
+   "rounds": [
+    {
+     "round": 1,
+     "dealerId": "p1",
+     "trump": "hearts",
+     "bids": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 1,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 0,
+      "p3": 1,
+      "p4": 0
+     }
+    },
+    {
+     "round": 2,
+     "dealerId": "p2",
+     "trump": "spades",
+     "bids": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 0,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 1,
+      "p3": 0,
+      "p4": 1
+     }
+    },
+    {
+     "round": 3,
+     "dealerId": "p3",
+     "trump": "hearts",
+     "bids": {
+      "p1": 0,
+      "p2": 3,
+      "p3": 2,
+      "p4": 0
+     },
+     "tricks": {
+      "p1": 0,
+      "p2": 2,
+      "p3": 1,
+      "p4": 0
+     }
+    },
+    {
+     "round": 4,
+     "dealerId": "p4",
+     "trump": "hearts",
+     "bids": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 0,
+      "p4": 1
+     },
+     "tricks": {
+      "p1": 2,
+      "p2": 1,
+      "p3": 0,
+      "p4": 1
+     }
+    },
+    {
+     "round": 5,
+     "dealerId": "p1",
+     "trump": "diamonds",
+     "bids": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 1,
+      "p4": 3
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 0,
+      "p3": 1,
+      "p4": 3
+     }
+    },
+    {
+     "round": 6,
+     "dealerId": "p2",
+     "trump": "clubs",
+     "bids": {
+      "p1": 1,
+      "p2": 1,
+      "p3": 0,
+      "p4": 4
+     },
+     "tricks": {
+      "p1": 1,
+      "p2": 1,
+      "p3": 0,
+      "p4": 4
+     }
+    },
+    {
+     "round": 7,
+     "dealerId": "p3",
+     "trump": "spades",
+     "bids": {
+      "p1": null,
+      "p2": 2,
+      "p3": null,
+      "p4": 2
+     },
+     "tricks": {
+      "p1": null,
+      "p2": null,
+      "p3": null,
+      "p4": null
+     }
+    }
+   ],
+   "version": 68,
+   "createdAt": 1783263600000,
+   "finishedAt": null
+  },
+  "tokens": {
+   "guest:demo-merlin-21": "p1",
+   "guest:demo-gandalf-21": "p2",
+   "guest:demo-dresden-21": "p3",
+   "guest:demo-sabrina-21": "p4"
+  },
+  "updatedAt": 1783263600000
+ },
+ {
+  "state": {
+   "id": "00000000-0000-4000-8000-00000000cafe",
+   "code": "LOBY",
+   "phase": "lobby",
+   "bidMode": "open",
+   "players": [
+    {
+     "id": "p1",
+     "name": "Merlin",
+     "seat": 0,
+     "isHost": true,
+     "connected": true,
+     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+    }
+   ],
+   "seq": 1,
+   "initialDealerId": null,
+   "totalRounds": 0,
+   "currentRound": 0,
+   "rounds": [],
+   "version": 1,
+   "createdAt": 1783263600000,
+   "finishedAt": null
+  },
+  "tokens": {
+   "guest:demo-merlin-21": "p1"
+  },
+  "updatedAt": 1783263600000
+ }
+]

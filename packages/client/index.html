@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Declares native dark-mode support so extensions like Noir don't
+         restyle us. Keep FIRST in preference order: dark is our default. -->
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#1a1333" />
+    <title>Wizard Tally</title>
+    <!-- Scheme-correct background AND color-scheme from the very first byte:
+         dark-mode extensions sample the page before the external stylesheet
+         loads (cold cache), and an unstyled page reads as "plain light site".
+         color-scheme here is what makes a cold load match a warm one. -->
+    <style>
+      html { background: #14102a; color: #efeaff; color-scheme: light dark; }
+      html[data-theme='dark'] { color-scheme: dark; }
+      html[data-theme='light'] { background: #f4f1fb; color: #241b45; color-scheme: light; }
+      @media (prefers-color-scheme: light) {
+        html:not([data-theme='dark']) { background: #f4f1fb; color: #241b45; }
+      }
+    </style>
+    <script>
+      // Pin an explicit theme choice before first paint; auto needs nothing —
+      // the stylesheet follows the system via color-scheme + light-dark().
+      // The color-scheme meta mirrors the effective scheme so extensions
+      // (Noir & co.) see the truth even when a theme is pinned.
+      try {
+        var t = localStorage.getItem('wizard:theme');
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.dataset.theme = t;
+          var m = document.querySelector('meta[name="color-scheme"]');
+          if (m) m.setAttribute('content', t);
+        }
+      } catch (e) {}
+    </script>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "wizard-tally",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "packageManager": "bun@1.3.14",
+  "scripts": {
+    "dev": "bun --watch packages/server/src/index.ts",
+    "build": "bun run build:client && bun run build:server",
+    "build:client": "bun build packages/client/index.html --outdir=packages/client/dist --production --public-path=/",
+    "build:server": "bun build packages/server/src/index.ts --target=bun --production --outdir=packages/server/dist --external '*.html'",
+    "test": "bun test",
+    "check": "tsc --noEmit && oxlint --react-plugin -D react-hooks/rules-of-hooks packages/client/src",
+    "screenshots": "bun tools/screenshots.ts",
+    "fixture": "bun tools/generate-demo-fixture.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.14",
+    "oxlint": "^1.72.0",
+    "playwright": "^1.61.1",
+    "typescript": "7.0.1-rc"
+  }
+}

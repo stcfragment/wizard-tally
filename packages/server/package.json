@@ -1,0 +1,12 @@
+{
+  "name": "@wizard/server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@libsql/client": "0.17.4",
+    "@wizard/shared": "workspace:*",
+    "hono": "^4.11.9",
+    "jose": "^6.2.3"
+  }
+}

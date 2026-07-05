@@ -1,0 +1,31 @@
+# Self-contained deployment: builds the app and serves it on :8080.
+# Put your own TLS-terminating reverse proxy in front for production use
+# (SSE needs response buffering disabled; see README).
+services:
+  wizard:
+    build: .
+    image: wizard-tally:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    # Hardening: drop everything the app doesn't use. /data (volume) is the
+    # only writable path besides /tmp; SQLite WAL lives there.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    environment:
+      # Google OAuth client id (public by design; no secret exists for this
+      # flow). Leave unset to run guest-only with the sign-in button hidden.
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    volumes:
+      - wizard-data:/data
+
+volumes:
+  wizard-data:

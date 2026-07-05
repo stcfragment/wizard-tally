@@ -1,0 +1,976 @@
+:root {
+  /* Auto (no data-theme attribute) follows the system via color-scheme;
+     every token picks its side with light-dark(). The theme toggle pins
+     data-theme to force one scheme. This keeps the palette natively
+     reactive to prefers-color-scheme, which is also how dark-mode
+     extensions (Noir & co.) detect that we handle dark ourselves. */
+  color-scheme: light dark;
+  --bg: light-dark(#f4f1fb, #14102a);
+  --bg-card: light-dark(#ffffff, #1f1a3d);
+  --bg-raised: light-dark(#e9e4f7, #2a2352);
+  --text: light-dark(#241b45, #efeaff);
+  --text-dim: light-dark(#6b6390, #a79fcb);
+  --accent: light-dark(#7c3aed, #8b5cf6);
+  --accent-strong: light-dark(#6d28d9, #7c3aed);
+  --good: light-dark(#059669, #34d399);
+  --bad: light-dark(#dc2626, #f87171);
+  --warn: light-dark(#b45309, #fbbf24);
+  --border: light-dark(#d5cdeb, #3b3268);
+  --suit-red: light-dark(#dc2626, #f87171);
+  --crown: light-dark(#ca8a04, #eab308);
+  --trump-glyph: light-dark(#e2dbf5, #2a2352);
+  --trump-glyph-red: light-dark(#f5d5dd, #4a1d2e);
+  --banner-warn-bg: light-dark(#fdf3d8, #4a3a10);
+  --banner-warn-text: light-dark(#92400e, #fbbf24);
+  --banner-error-bg: light-dark(#fde2e2, #4a1519);
+  --banner-error-text: light-dark(#b91c1c, #f87171);
+  --radius: 12px;
+}
+
+:root[data-theme='dark'] { color-scheme: dark; }
+:root[data-theme='light'] { color-scheme: light; }
+
+/* Semantically redundant with color-scheme above, but detectors look for
+   real prefers-color-scheme rules in the stylesheet — keep them. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) { color-scheme: dark; }
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) { color-scheme: light; }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+input {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  width: 100%;
+  outline: none;
+}
+input:focus { border-color: var(--accent); }
+
+.page {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 16px calc(72px + env(safe-area-inset-bottom));
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+.page-corner {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+}
+
+.centered {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.centered-text { text-align: center; }
+
+/* ---------- motion ---------- */
+/* Screen changes slide with the game's direction of travel. */
+@keyframes screen-fwd {
+  from { opacity: 0; transform: translateX(26px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes screen-back {
+  from { opacity: 0; transform: translateX(-26px); }
+  to { opacity: 1; transform: none; }
+}
+.screen-fwd { animation: screen-fwd 230ms cubic-bezier(0.2, 0.7, 0.3, 1); }
+.screen-back { animation: screen-back 230ms cubic-bezier(0.2, 0.7, 0.3, 1); }
+
+/* Rows that reveal results cascade in. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.stagger {
+  animation: rise-in 240ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+@keyframes banner-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+/* ---------- header menu drawer ---------- */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+.header-drawer {
+  position: absolute;
+  top: calc(100% - 4px);
+  right: 0;
+  min-width: 230px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  animation: pop-in 140ms ease-out;
+  z-index: 2;
+}
+.drawer-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 0.95rem;
+  text-align: left;
+}
+.drawer-item:active { background: var(--bg-raised); }
+.drawer-item.danger { color: var(--bad); }
+
+.modal.diag { max-width: 420px; }
+.diag-status { margin: 0 0 10px; padding-left: 18px; font-size: 0.9rem; }
+.diag-log {
+  max-height: 40vh;
+  overflow-y: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.75rem;
+  font-family: ui-monospace, monospace;
+}
+.diag-log p { margin: 2px 0; overflow-wrap: anywhere; }
+.diag-time { color: var(--text-dim); }
+
+.banner { animation: banner-in 200ms ease-out; }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+.modal-backdrop { animation: fade-in 160ms ease-out; }
+.modal { animation: pop-in 200ms cubic-bezier(0.2, 0.7, 0.3, 1); }
+
+/* The trump suit looms up behind the table once picked. */
+@keyframes trump-in {
+  from { opacity: 0; transform: scale(1.08); }
+  to { opacity: 1; transform: none; }
+}
+.trump-bg { animation: trump-in 500ms ease-out; }
+
+/* A row briefly glows when its entry lands (bid in / tricks entered). */
+@keyframes done-flash {
+  from { background: rgba(52, 211, 153, 0.16); }
+}
+.status-list li.done { animation: done-flash 500ms ease-out; }
+
+/* Touch feedback. */
+.btn, .numpad-btn, .trump-big { transition: transform 100ms ease, background 120ms ease; }
+.btn:active:not(:disabled),
+.trump-big:active { transform: scale(0.98); }
+.numpad-btn:active:not(:disabled) { transform: scale(0.92); }
+.tabbar button { transition: color 150ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- home ---------- */
+.home-hero { text-align: center; position: relative; }
+/* Theme toggle floats at the hero's top-right (a page corner gets clipped
+   by small viewports). */
+.hero-corner { position: absolute; top: 0; right: 0; z-index: 6; }
+/* The hat artwork leaves ~25% of its viewBox empty at the bottom — the
+   negative margin swallows that built-in padding so the title sits close. */
+.hero-logo { display: flex; justify-content: center; margin-bottom: -26px; }
+.home-hero h1 { font-size: 2.6rem; margin: 0; }
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.rejoin-card svg { vertical-align: -0.125em; margin-right: 2px; }
+.history-list span:first-child svg { vertical-align: -0.125em; }
+
+/* ---------- home stats ---------- */
+.stats-section { display: flex; flex-direction: column; gap: 8px; }
+.stats-section span:first-child svg { vertical-align: -0.125em; }
+.stats-title { margin: 0 0 4px; }
+.stats-tabs button { padding: 6px 8px; font-size: 0.9rem; }
+/* Sizes you've never played show but are clearly out of reach. */
+.stats-tabs button:disabled { opacity: 0.35; }
+/* Tabs + card form ONE rounded rectangle. The strip carries the outer
+   border and top corners; cells are flat, separated by hairlines, and sit
+   recessed (raised bg + bottom line). The strip overlaps the card's top
+   border (8px flex gap + 1px), and the active cell switches to the card
+   surface with no bottom line — it opens straight into the card. */
+.stats-section .stats-tabs {
+  gap: 0;
+  margin-bottom: -9px;
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  overflow: hidden;
+}
+.segmented.stats-tabs button {
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-raised);
+}
+.segmented.stats-tabs button + button { border-left: 1px solid var(--border); }
+.segmented.stats-tabs button.on {
+  background: var(--bg-card);
+  border-bottom-color: transparent;
+  color: var(--accent);
+}
+.stats-section .card { border-top-left-radius: 0; border-top-right-radius: 0; }
+.stats-row { display: flex; flex-direction: column; gap: 6px; }
+.stats-head { display: flex; align-items: center; gap: 8px; }
+.stats-name { flex: 1; }
+.stats-wins { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+.stats-nums, .stats-places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+.stats-nums strong, .stats-places strong { color: var(--text); }
+
+/* Group stats table: players as columns, stats as rows. Transparent like the
+   rest of the final-scores page — no card background. */
+.stats-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.stats-table th, .stats-table td {
+  padding: 5px 4px;
+  text-align: center;
+  color: var(--text);
+}
+.stats-table th:first-child, .stats-table td:first-child {
+  width: 7.6em;
+  text-align: left;
+  color: var(--text-dim);
+  font-weight: normal;
+  white-space: nowrap;
+}
+.stats-table td:first-child svg { vertical-align: -0.125em; }
+.stats-table tbody tr { border-top: 1px solid var(--border); }
+.stats-table thead th { font-weight: 600; padding-bottom: 8px; vertical-align: bottom; }
+.stats-table thead th .avatar { display: block; margin: 0 auto 3px; }
+.stats-table thead th span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.8rem;
+}
+
+/* Final-scores pages: the ranking sits on its own dark panel, and the
+   score table + group stats get breathing room (page-dark gaps). */
+.final-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.final-panel h2 { margin: 0; }
+
+/* Olympic podium: silver · gold · bronze, blocks anchored to a shared floor. */
+.podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 6px;
+}
+.podium-spot {
+  flex: 1;
+  max-width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.podium-spot .avatar { width: 44px; height: 44px; margin-bottom: 3px; }
+.podium-name {
+  font-weight: 600;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.podium-score { font-weight: 700; font-size: 1.15rem; margin-bottom: 6px; }
+.podium-block {
+  align-self: stretch;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+  font-weight: 800;
+  font-size: 1.4rem;
+}
+.podium-1 .podium-block {
+  height: 96px;
+  background: linear-gradient(180deg, #f5c542, #a8801f);
+  color: #4a3505;
+}
+.podium-2 .podium-block {
+  height: 66px;
+  background: linear-gradient(180deg, #d3dae4, #8d99ab);
+  color: #3b4552;
+}
+.podium-3 .podium-block {
+  height: 46px;
+  background: linear-gradient(180deg, #d99a5b, #96551e);
+  color: #4b2a0d;
+}
+.podium-1 .podium-score { color: light-dark(#8a6a10, #f5c542); }
+.podium-2 .podium-score { color: light-dark(#5b6673, #d3dae4); }
+.podium-3 .podium-score { color: light-dark(#8c5320, #d99a5b); }
+.stack > .scoreboard { margin-top: 22px; }
+.score-chart { position: relative; }
+.score-chart svg { display: block; }
+.chart-zero { stroke: var(--border); stroke-dasharray: 3 3; }
+.chart-label { fill: var(--text-dim); font-size: 9px; font-family: ui-monospace, monospace; }
+.chart-avatar {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  transform: translate(4px, -50%);
+}
+.history-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  color: var(--text);
+}
+.history-when { font-weight: 600; flex: 1; }
+.history-size { color: var(--text-dim); font-size: 0.8rem; }
+.history-winner { display: inline-flex; align-items: center; gap: 6px; }
+.avatar-sm { width: 20px; height: 20px; }
+
+.build-tag {
+  margin-top: auto;
+  padding-top: 18px;
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  opacity: 0.7;
+}
+.rejoin-card {
+  text-align: center;
+  font-size: 1.05rem;
+  border-color: var(--accent);
+}
+
+.stack { display: flex; flex-direction: column; gap: 14px; }
+
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field > span {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  border: 1px solid var(--border);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.btn.primary { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+.btn.primary:active { background: var(--accent); }
+.btn.ghost { background: transparent; }
+.btn.small { width: auto; padding: 8px 14px; font-size: 0.9rem; margin: 0 auto; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+
+.segmented { display: flex; gap: 8px; }
+.segmented button {
+  flex: 1;
+  padding: 10px 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  font-weight: 600;
+}
+.segmented button small { font-weight: 400; color: var(--text-dim); font-size: 0.7rem; }
+.segmented button.on { border-color: var(--accent); background: var(--bg-raised); }
+.segmented button:disabled { opacity: 0.7; cursor: default; }
+
+.code-input {
+  text-align: center;
+  font-size: 1.8rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  font-family: ui-monospace, monospace;
+}
+
+.error { color: var(--bad); text-align: center; }
+.hint { color: var(--text-dim); font-size: 0.85rem; margin: 0; }
+
+/* ---------- game chrome ---------- */
+/* No page padding above the sticky header — it would vanish on scroll.
+   The header's own padding travels with it, so rest == stuck. */
+.page.game { padding-top: 0; }
+/* Same effective top gap as game pages (their header has 8px padding). */
+.page.home { padding-top: 8px; }
+.game-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding: 8px 0;
+  z-index: 5;
+}
+/* Same 38px footprint as the drawer/theme buttons across the header. */
+.home-link {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.header-round {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.header-round small { color: var(--text-dim); font-weight: 500; }
+.header-round .trump-label { color: var(--text-dim); font-weight: 500; }
+.header-round .sep { margin: 0 7px; color: var(--text-dim); }
+.header-round .suit-glyph { font-weight: 700; }
+.header-round .suit-hearts, .header-round .suit-diamonds { color: var(--suit-red); }
+.room-code {
+  flex: 1;
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+.theme-toggle, .undo-btn {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  font-size: 1.05rem;
+}
+.undo-btn { font-size: 1.2rem; }
+
+.banner {
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+}
+.banner.warn { background: var(--banner-warn-bg); color: var(--banner-warn-text); }
+.error-banner { background: var(--banner-error-bg); color: var(--banner-error-text); }
+
+.game-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+/* While a trump suit hangs in the background, content floats above it dimmed. */
+.game-main.over-trump { opacity: 0.75; }
+
+.trump-bg {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: min(72vh, 88vw);
+  line-height: 1;
+  color: var(--trump-glyph);
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.trump-bg.suit-hearts, .trump-bg.suit-diamonds { color: var(--trump-glyph-red); }
+
+.tabbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  max-width: 480px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+  z-index: 5;
+}
+.tabbar button {
+  flex: 1;
+  padding: 14px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.tabbar button.on { color: var(--text); border-top: 2px solid var(--accent); }
+
+/* ---------- lobby ---------- */
+.lobby {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.room-card { text-align: center; }
+.room-card p { margin: 0; color: var(--text-dim); font-size: 0.8rem; text-transform: uppercase; }
+.big-code {
+  font-family: ui-monospace, monospace;
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  margin: 6px 0;
+}
+
+.player-list, .status-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.player-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  text-align: left;
+}
+.player-row.dealer { border-color: var(--accent); }
+.player-row:disabled { cursor: default; }
+
+.player-tag { display: inline-flex; align-items: center; gap: 8px; }
+.player-tag.offline { opacity: 0.55; }
+.avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  /* Neutral by default — green means "online" and only applies in-game. */
+  border: 1.5px solid var(--border);
+}
+.player-tag .avatar { border-color: var(--good); }
+.player-tag.offline .avatar { filter: grayscale(1); border-color: var(--border); }
+
+.account-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 8px 8px 12px;
+  align-self: center;
+}
+.account-chip .avatar { width: 28px; height: 28px; border-color: var(--accent); }
+.account-name { font-weight: 600; }
+.account-name.unset { color: var(--text-dim); font-weight: 400; }
+/* Icon buttons (edit name, sign out) sit tight in the pill. */
+.account-chip .btn.small { padding: 7px 9px; line-height: 0; }
+.modal input { margin: 12px 0 16px; }
+
+.signin-block { display: flex; flex-direction: column; gap: 8px; align-items: center; margin-top: 8px; }
+.google-btn {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  /* The page is color-scheme: dark; Chrome paints transparent light-scheme
+     iframes (Google's button) on an opaque white box unless the iframe's
+     container opts back into light. */
+  color-scheme: light;
+}
+.crown {
+  display: inline-flex;
+  width: 1.5em;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--crown);
+}
+.crown-inline { color: var(--crown); vertical-align: -0.125em; }
+.presence { display: inline-flex; align-items: center; color: var(--good); }
+.player-tag.offline .presence { color: var(--text-dim); }
+.tag-suffix {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+
+/* ---------- round screens ---------- */
+.suit-icon { display: block; }
+.round-meta { margin: 4px 0 0; color: var(--text-dim); }
+
+.numpad {
+  display: grid;
+  /* Column count comes from the component; the pad never exceeds two rows.
+     Counts above 10 page instead of shrinking (.paged adds the slim pager
+     column on the right). */
+  grid-template-columns: repeat(var(--numpad-cols, 6), 1fr);
+  gap: 6px;
+}
+.numpad.paged { grid-template-columns: repeat(var(--numpad-cols, 6), 1fr) 32px; }
+.numpad-pager {
+  grid-column: -2;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-dim);
+}
+.numpad-pager:active { background: var(--bg-raised); }
+.numpad-btn.filler { visibility: hidden; pointer-events: none; }
+.numpad-btn {
+  /* Same height as the player-row buttons; slightly narrower than the
+     grid cell, centered. Digits stay full size. */
+  height: 46px;
+  width: 85%;
+  justify-self: center;
+  align-self: center;
+  font-size: 1.3rem;
+  font-weight: 700;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.numpad-btn.on { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
+
+.status-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+}
+.status-list li.done { border-color: var(--good); }
+.status-mark { color: var(--text-dim); }
+.status-list li.done .status-mark { color: var(--good); }
+.hint-row { justify-content: center; color: var(--text-dim); font-size: 0.85rem; }
+.bid-took { color: var(--text-dim); }
+.bid-took strong { color: var(--text); }
+
+.trump-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.trump-big {
+  aspect-ratio: 1;
+  font-size: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.trump-big:active { background: var(--bg-raised); }
+.trump-big.trump-none {
+  grid-column: 1 / -1;
+  aspect-ratio: auto;
+  padding: 16px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.trump-big.suit-hearts, .trump-big.suit-diamonds { color: var(--suit-red); }
+
+.waiting-note {
+  text-align: center;
+  color: var(--text-dim);
+  padding: 24px 8px;
+  font-size: 1.05rem;
+}
+.waiting-note strong { color: var(--text); }
+.modal-text { margin: 0; color: var(--text-dim); }
+
+/* ---------- tables ---------- */
+.tally-table, .score-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.tally-table th, .tally-table td,
+.score-table th, .score-table td {
+  padding: 10px 8px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+}
+.tally-table td:first-child { text-align: left; }
+.tally-table th { font-size: 0.75rem; text-transform: uppercase; color: var(--text-dim); }
+.pos { color: var(--good); }
+.neg { color: var(--bad); }
+
+.scoreboard { display: flex; flex-direction: column; gap: 32px; }
+/* The page gap above the table vanishes under the sticky header on scroll
+   anyway — keep the scoreboard flush with the header so nothing pops. */
+.game-main:has(> .screen > .scoreboard) { margin-top: -16px; }
+.score-block { display: flex; flex-direction: column; gap: 10px; }
+/* Fixed layout: the # column is pinned narrow and all player columns
+   split the remaining width equally. overflow:visible (vs the shared
+   overflow:hidden corner-clip) because sticky headers die inside an
+   overflow-hidden ancestor; corners are rounded per-cell instead. */
+.score-table { table-layout: fixed; overflow: visible; background: transparent; }
+/* Cells paint the card background themselves (the table rect stays
+   transparent) so the rounded corners show the page behind them. */
+.score-table th, .score-table td { background: var(--bg-card); }
+.score-table tr.current td { background: var(--bg-raised); }
+.score-table th {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Header row stays visible under the (sticky) game header while scrolling,
+   and — like the totals row — sits on the raised tint to stand apart from
+   the round rows. */
+.score-table thead th {
+  position: sticky;
+  top: 54px; /* .game-header height: 38px buttons + 8px padding x2 */
+  background: var(--bg-raised);
+  z-index: 2;
+}
+/* NOTE: no absolutely-positioned pseudos on table cells — Chromium/WebKit
+   don't treat cells as containing blocks, so inset:0 layers escape and paint
+   the whole page (the phantom-panel bug). Corners are rounded on the cells
+   directly; while anchored, the tiny corner notch shows scrolling rows. */
+.score-table thead th:first-child { border-top-left-radius: var(--radius); }
+.score-table thead th:last-child { border-top-right-radius: var(--radius); }
+.score-table tfoot td:first-child { border-bottom-left-radius: var(--radius); }
+.score-table tfoot td:last-child { border-bottom-right-radius: var(--radius); }
+/* Totals stay visible above the tab bar; only the middle rows scroll.
+   (border-collapse merges the added border-top with the row above.) */
+.score-table tfoot td {
+  position: sticky;
+  bottom: calc(env(safe-area-inset-bottom) + 50px); /* clears the fixed .tabbar */
+  border-top: 1px solid var(--border);
+  background: var(--bg-raised);
+  z-index: 2;
+}
+/* Game over embeds the scoreboard in one long page (no tab bar), and the
+   ranking above already shows totals — there the Σ row is not sticky at
+   all; it just ends the table. */
+.page:not(:has(.tabbar)) .score-table tfoot td { position: static; }
+
+.score-table .rnd { width: 2.2em; color: var(--text-dim); }
+.score-table td { font-size: 0.9rem; }
+.cell-bid { display: block; font-size: 0.7rem; color: var(--text-dim); }
+.cell-score { display: block; font-weight: 600; }
+.cell-pending { color: var(--text-dim); }
+.score-table tfoot td { border-bottom: none; font-size: 1.05rem; }
+
+/* ---------- host controls & editing ---------- */
+.player-li { display: flex; align-items: center; gap: 6px; }
+.player-li .player-row { flex: 1; }
+.player-li.dragging { position: relative; z-index: 3; }
+.player-li.dragging .player-row,
+.player-li.dragging .drag-handle {
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.player-row-wrap { position: relative; flex: 1; display: flex; }
+.player-row-wrap .player-row { width: 100%; }
+.player-row.has-kick { padding-right: 48px; }
+.kick-inline {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--bad);
+  font-size: 1rem;
+}
+.kick-inline:active { background: rgba(248, 113, 113, 0.15); }
+.drag-handle {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  font-size: 1.2rem;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Without this, touch drags scroll the page instead of moving the row. */
+  touch-action: none;
+}
+.player-li.dragging .drag-handle { cursor: grabbing; }
+
+.status-row { width: 100%; display: flex; flex-direction: column; gap: 8px; }
+.status-row-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 0;
+}
+.status-row-main:disabled { cursor: default; }
+.host-entry { padding-top: 4px; border-top: 1px dashed var(--border); }
+.host-entry .hint { margin-bottom: 8px; }
+
+.your-bid-card { font-size: 1.05rem; }
+.your-bid-card .hint { display: block; margin-top: 4px; }
+/* Peekable secret bid: the whole card is the toggle. */
+button.your-bid-card.peekable {
+  width: 100%;
+  text-align: left;
+  color: var(--text);
+}
+.peek-icon {
+  display: inline-flex;
+  vertical-align: -0.125em;
+  margin-left: 8px;
+  color: var(--text-dim);
+}
+.peek-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--text-dim);
+  font-size: 0.75rem;
+}
+
+.score-table tr.editable { cursor: pointer; }
+.btn.danger { color: var(--bad); }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 20;
+}
+.modal {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  width: 100%;
+  max-width: 420px;
+  max-height: 85dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.modal h3 { margin: 0; }
+.edit-table { width: 100%; border-collapse: collapse; }
+.edit-table th { font-size: 0.75rem; text-transform: uppercase; color: var(--text-dim); text-align: left; }
+.edit-table td { padding: 6px 4px; }
+.edit-table input { width: 72px; padding: 10px; text-align: center; }
+.modal-actions { display: flex; gap: 10px; }
+.modal-actions .btn { flex: 1; }
+
+/* ---------- game over ---------- */
+/* Gold accent shared by the chart/table trophy icons. */
+.medal-1 { color: #eab308; }
