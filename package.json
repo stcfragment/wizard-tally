@@ -10,12 +10,13 @@
   "scripts": {
     "dev": "bun --watch packages/server/src/index.ts",
     "build": "bun run build:client && bun run build:server",
-    "build:client": "bun build packages/client/index.html --outdir=packages/client/dist --production --public-path=/",
+    "build:client": "bun build packages/client/index.html --outdir=packages/client/dist --production --public-path=/ && cp packages/client/og.png packages/client/dist/og.png",
     "build:server": "bun build packages/server/src/index.ts --target=bun --production --outdir=packages/server/dist --external '*.html'",
     "test": "bun test",
     "check": "tsc --noEmit && oxlint --react-plugin -D react-hooks/rules-of-hooks packages/client/src",
     "screenshots": "bun tools/screenshots.ts",
-    "fixture": "bun tools/generate-demo-fixture.ts"
+    "fixture": "bun tools/generate-demo-fixture.ts",
+    "og-image": "bun tools/og-image.ts"
   },
   "devDependencies": {
     "@types/bun": "^1.3.14",
