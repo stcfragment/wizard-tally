@@ -307,7 +307,10 @@ input:focus { border-color: var(--accent); }
 .stats-table thead th { font-weight: 600; padding-bottom: 8px; vertical-align: bottom; }
 .stats-table thead th .table-avatar { display: block; width: 24px; height: 24px; margin: 0 auto 3px; }
 .table-avatar .avatar { display: block; border-color: var(--ring, var(--border)); }
-/* Past-games rows shrink the shared Avatar to the small badge size. */
+/* Past-games rows shrink the shared Avatar to the small badge size.
+   inline-flex: an inline span would add baseline space under the svg and
+   push the avatar off vertical center. */
+.avatar-sm-wrap { display: inline-flex; align-items: center; }
 .avatar-sm-wrap .avatar { width: 20px; height: 20px; }
 .stats-table thead th span {
   display: block;
