@@ -2,8 +2,6 @@ import type { Player, RoundView, Suit } from '@wizard/shared';
 import {
   RiArrowLeftSLine,
   RiArrowRightSLine,
-  RiCircleFill,
-  RiCircleLine,
   RiForbidLine,
   RiPokerClubsFill,
   RiPokerDiamondsFill,
@@ -54,9 +52,44 @@ export function usePeek(ms = 6000): [boolean, (on: boolean) => void] {
 }
 
 /** Avatar image that degrades to nothing on a failed load (no Gravatar → 404). */
-export function Avatar({ url }: { url?: string }) {
+/** Fixed palette assigned by seat (1-6) — stable, distinct, theme-friendly. */
+export const SEAT_COLORS = ['#8b5cf6', '#f87171', '#34d399', '#fbbf24', '#60a5fa', '#f472b6'];
+
+export function seatColor(seat: number | undefined): string {
+  return seat === undefined ? 'var(--accent)' : SEAT_COLORS[seat % SEAT_COLORS.length]!;
+}
+
+/**
+ * Letter avatar for players with no photo: initial on the seat's color
+ * (accent outside a game). SVG so it stays crisp at every .avatar size.
+ */
+export function LetterAvatar({ name, seat }: { name: string; seat?: number }) {
+  const initial = ([...name.trim()][0] ?? '?').toUpperCase();
+  return (
+    <svg className="avatar" viewBox="0 0 64 64" aria-hidden>
+      <rect width="64" height="64" rx="32" fill={seatColor(seat)} />
+      <text
+        x="32"
+        y="44"
+        fontFamily="inherit"
+        fontSize="34"
+        fontWeight="700"
+        fill="#fff"
+        textAnchor="middle"
+      >
+        {initial}
+      </text>
+    </svg>
+  );
+}
+
+/**
+ * Photo when available (Google picture / Gravatar), letter avatar otherwise —
+ * including when the photo URL 404s (Gravatar's d=404 fallback does).
+ */
+export function Avatar({ url, name, seat }: { url?: string; name: string; seat?: number }) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
-  if (!url || url === failedUrl) return null;
+  if (!url || url === failedUrl) return <LetterAvatar name={name} seat={seat} />;
   return (
     <img
       className="avatar"
@@ -82,7 +115,7 @@ export function PlayerTag({
   suffix?: string;
 }) {
   // A Gravatar-fallback URL 404s when no Gravatar exists; failed avatars
-  // degrade to the plain presence dot instead of a broken-image icon.
+  // degrade to the seat-colored letter avatar.
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const avatarUrl = player.avatarUrl !== failedUrl ? player.avatarUrl : undefined;
   return (
@@ -101,9 +134,7 @@ export function PlayerTag({
           onError={() => setFailedUrl(avatarUrl)}
         />
       ) : (
-        <span className="presence" aria-hidden>
-          {player.connected ? <RiCircleFill size={9} /> : <RiCircleLine size={9} />}
-        </span>
+        <LetterAvatar name={player.name} seat={player.seat} />
       )}
       {player.name}
       {suffix && <span className="tag-suffix">{suffix}</span>}

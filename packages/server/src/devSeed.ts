@@ -1,6 +1,5 @@
 import type { GameAction, GameState, Suit } from '@wizard/shared';
 import { applyAction, createGame } from '@wizard/shared';
-import { generatedAvatar } from './auth.ts';
 import type { GameStore, PersistedGame } from './store/GameStore.ts';
 
 /**
@@ -29,14 +28,11 @@ export const DEMO_PLAYERS = ['Merlin', 'Gandalf', 'Dresden', 'Sabrina'] as const
 type DemoName = (typeof DEMO_PLAYERS)[number];
 
 /** Guest tokens the harness (or you, via localStorage `wizard:token`) can use. */
-// The -21 suffix isn't random: these tokens hash (with their guest: prefix)
-// to well-spread avatar hues — rust, indigo, teal, olive — so the demo
-// shows off same-name differentiation.
 export const DEMO_TOKENS: Record<DemoName, string> = {
-  Merlin: 'demo-merlin-21',
-  Gandalf: 'demo-gandalf-21',
-  Dresden: 'demo-dresden-21',
-  Sabrina: 'demo-sabrina-21',
+  Merlin: 'demo-merlin',
+  Gandalf: 'demo-gandalf',
+  Dresden: 'demo-dresden',
+  Sabrina: 'demo-sabrina',
 };
 
 export const DEMO_MIDGAME_CODE = 'DEMO';
@@ -79,10 +75,6 @@ function newGame(id: string, code: string, now: number): BuiltGame {
     state.players.map((p) => [p.name as DemoName, p.id])
   ) as Record<DemoName, string>;
   state = must(state, { type: 'start' }, ids.Merlin, now);
-  // Real product behavior: guests get identity-keyed letter avatars.
-  for (const p of state.players) {
-    p.avatarUrl = generatedAvatar(`guest:${DEMO_TOKENS[p.name as DemoName]}`, p.name);
-  }
   return { state, ids };
 }
 
@@ -170,7 +162,6 @@ export function buildDemoData(now: number): PersistedGame[] {
     bidMode: 'open',
     now,
   });
-  lobby.players[0]!.avatarUrl = generatedAvatar(`guest:${DEMO_TOKENS.Merlin}`, 'Merlin');
   games.push({
     state: lobby,
     tokens: { [`guest:${DEMO_TOKENS.Merlin}`]: lobby.players[0]!.id },

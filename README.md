@@ -5,7 +5,8 @@ Mobile web scorekeeper for the Wizard card game (3–6 players). Create a room, 
 bid secretly, tricks get entered, scores tally live.
 
 > **Disclaimer:** This is an unofficial fan-made scorekeeping tool. It is not affiliated
-> with, endorsed by, or connected to the makers of the [Wizard card game](https://www.wizardcards.com/).
+> with, endorsed by, or connected to the makers of the [Wizard card game](https://www.wizardcards.com/),
+> Wizard Cards International Inc.
 > You need the actual card game to play — this app only keeps score.
 
 - **Live:** https://wizard.jopapo.com
@@ -18,10 +19,7 @@ with charts, light/dark theme following the system, restart-proof persistence.
 
 ## Screenshots
 
-<p>
-  <img src="docs/screenshots/home.png" alt="Home screen, dark theme" width="400">
-  <img src="docs/screenshots/home-light.png" alt="Home screen, light theme" width="400">
-</p>
+<img src="docs/screenshots/home.png" alt="Home screen with stats" width="400">
 
 [View more screenshots →](docs/screenshots/README.md)
 

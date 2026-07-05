@@ -1,6 +1,5 @@
 import type { BidMode, ErrorCode, GameAction, GameState, HistorySummary, PlayerView } from '@wizard/shared';
 import { applyAction, createGame, historySummary, MAX_NAME_LENGTH, setAvatar, setConnected, validPlayerName, viewFor } from '@wizard/shared';
-import { generatedAvatar } from './auth.ts';
 import { newRoomCode, normalizeRoomCode } from './roomCode.ts';
 import type { GameStore } from './store/GameStore.ts';
 
@@ -134,7 +133,7 @@ export class GameManager {
       code,
       hostName: trimmed,
       bidMode,
-      hostAvatarUrl: identity.avatarUrl ?? generatedAvatar(identity.keys[0]!, trimmed),
+      hostAvatarUrl: identity.avatarUrl,
       now: Date.now(),
     });
     const entry: GameEntry = {
@@ -166,7 +165,7 @@ export class GameManager {
 
     const result = applyAction(
       entry.state,
-      { type: 'join', name, avatarUrl: identity.avatarUrl ?? generatedAvatar(identity.keys[0]!, name) },
+      { type: 'join', name, avatarUrl: identity.avatarUrl },
       { playerId: null, now: Date.now() }
     );
     if (!result.ok) return { ok: false, error: result.error };

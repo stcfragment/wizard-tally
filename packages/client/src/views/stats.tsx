@@ -2,6 +2,7 @@ import type { HistorySummary } from '@wizard/shared';
 import { RiTrophyFill } from '@remixicon/react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { request } from '../lib/api.ts';
+import { Avatar, seatColor } from './parts.tsx';
 
 export interface PlayerStats {
   name: string;
@@ -218,10 +219,13 @@ export function StatCard({ p }: { p: PlayerStats }) {
 export function StatsTable({
   players,
   colors,
+  seats,
 }: {
   players: PlayerStats[];
   /** Per-name avatar outline colors — matched to the score chart's lines. */
   colors?: Map<string, string>;
+  /** Per-name seat in the viewed game — colors letter avatars. */
+  seats?: Map<string, number>;
 }) {
   if (players.length === 0) return null;
   const places = Math.max(...players.map((p) => p.placeCounts.length));
@@ -277,16 +281,12 @@ export function StatsTable({
           <th />
           {players.map((p) => (
             <th key={p.name}>
-              {p.avatarUrl && (
-                <img
-                  className="avatar"
-                  src={p.avatarUrl}
-                  alt=""
-                  referrerPolicy="no-referrer"
-                  style={colors?.get(p.name) ? { borderColor: colors.get(p.name) } : undefined}
-                  onError={(e) => (e.currentTarget.style.display = 'none')}
-                />
-              )}
+              <span
+                className="table-avatar"
+                style={colors?.get(p.name) ? ({ '--ring': colors.get(p.name) } as React.CSSProperties) : undefined}
+              >
+                <Avatar url={p.avatarUrl} name={p.name} seat={seats?.get(p.name)} />
+              </span>
               <span>{p.name}</span>
             </th>
           ))}
@@ -328,8 +328,16 @@ export function StatsTable({
  * 4-player game with different people never bleeds into these numbers.
  * Computed from the viewer's history at view time, never a snapshot.
  */
-export function RosterStats({ playerNames, size }: { playerNames: string[]; size: number }) {
+export interface RosterPlayer {
+  name: string;
+  /** Seat in the game being viewed — the color source for lines and avatars. */
+  seat: number;
+  avatarUrl?: string;
+}
+
+export function RosterStats({ players, size }: { players: RosterPlayer[]; size: number }) {
   const games = useHistoryGames();
+  const playerNames = players.map((p) => p.name);
   const shared = games.filter(
     (g) =>
       g.standings.length === size &&
@@ -347,38 +355,17 @@ export function RosterStats({ playerNames, size }: { playerNames: string[]; size
       <h2 className="centered-text stats-title">
         {shared.length} game{shared.length === 1 ? '' : 's'} together
       </h2>
-      <ScoreChart series={rosterSeries(shared, size, playerNames, stats)} />
+      <ScoreChart series={rosterSeries(shared, size, players, stats)} />
       <StatsTable
         players={rows}
-        colors={new Map(playerNames.map((n) => [n, chartColor(stats.get(n)?.avatarUrl, n)]))}
+        colors={new Map(players.map((p) => [p.name, seatColor(p.seat)]))}
+        seats={new Map(players.map((p) => [p.name, p.seat]))}
       />
     </div>
   );
 }
 
 // ---------- score-over-time charts ----------
-
-/**
- * Chart line color for a player, derived the same way avatar colors are.
- * Generated letter avatars embed their identity-hashed hue in the data URI —
- * reuse it exactly, so a player's line matches their avatar disc. Photo
- * avatars have no embedded hue; hash the (stable) URL instead, falling back
- * to the name. Lines render lighter than the 45%-lightness disc for
- * contrast against the chart background.
- */
-export function chartColor(avatarUrl: string | undefined, name: string): string {
-  if (avatarUrl?.startsWith('data:image/svg+xml')) {
-    const hue = decodeURIComponent(avatarUrl).match(/hsl\((\d+)[ ,]/);
-    if (hue) return `hsl(${hue[1]} 65% 62%)`;
-  }
-  const key = avatarUrl ?? name;
-  let h = 0x811c9dc5; // FNV-1a
-  for (let i = 0; i < key.length; i++) {
-    h ^= key.charCodeAt(i);
-    h = Math.imul(h, 0x01000193);
-  }
-  return `hsl(${(h >>> 0) % 360} 65% 62%)`;
-}
 
 export interface SeriesPoint {
   total: number;
@@ -387,6 +374,8 @@ export interface SeriesPoint {
 export interface Series {
   name: string;
   color: string;
+  /** Seat in the viewed game — colors the letter avatar at the line's end. */
+  seat?: number;
   avatarUrl?: string;
   points: SeriesPoint[];
 }
@@ -405,16 +394,17 @@ export function selfSeries(games: HistorySummary[], size: number): SeriesPoint[]
 export function rosterSeries(
   games: HistorySummary[],
   size: number,
-  names: string[],
+  players: RosterPlayer[],
   stats: Map<string, PlayerStats>
 ): Series[] {
   const shared = chronological(games, size).filter((g) =>
-    names.every((n) => g.standings.some((s) => s.name === n))
+    players.every((p) => g.standings.some((s) => s.name === p.name))
   );
   if (shared.length === 0) return [];
-  return names.map((name) => ({
+  return players.map(({ name, seat }) => ({
     name,
-    color: chartColor(stats.get(name)?.avatarUrl, name),
+    color: seatColor(seat),
+    seat,
     ...(stats.get(name)?.avatarUrl ? { avatarUrl: stats.get(name)!.avatarUrl } : {}),
     points: shared.map((g) => {
       const idx = g.standings.findIndex((s) => s.name === name);
@@ -435,7 +425,7 @@ export function ScoreChart({ series, trophies = false }: { series: Series[]; tro
   const L = 26;
   // Avatars need a column past the line; trophies need clearance so a win
   // on the newest game isn't jammed against the edge.
-  const R = series.some((s) => s.avatarUrl) ? 34 : trophies ? 24 : 14;
+  const R = series.length > 1 ? 34 : trophies ? 24 : 14;
   const T = trophies ? 20 : 14; // trophies float above their dot — needs headroom at the max
   const B = 10;
   const all = series.flatMap((s) => s.points.map((p) => p.total));
@@ -455,8 +445,7 @@ export function ScoreChart({ series, trophies = false }: { series: Series[]; tro
   const GAP = 26;
   const minY = T + 6;
   const maxY = H - B - 6;
-  const avatarSlots = series
-    .filter((s) => s.avatarUrl)
+  const avatarSlots = (series.length > 1 ? series : [])
     .map((s) => ({ s, pos: y(s.points[s.points.length - 1]!.total) }))
     .sort((a, b) => a.pos - b.pos);
   let prev = -Infinity;
@@ -503,22 +492,33 @@ export function ScoreChart({ series, trophies = false }: { series: Series[]; tro
           </g>
         ))}
       </svg>
-      {avatarSlots.map(({ s, pos }) => (
-        <img
-          key={s.name}
-          className="avatar chart-avatar"
-          src={s.avatarUrl}
-          alt={s.name}
-          title={s.name}
-          referrerPolicy="no-referrer"
-          style={{
-            left: `${(x(s.points.length - 1) / W) * 100}%`,
-            top: `${(pos / H) * 100}%`,
-            borderColor: s.color,
-          }}
-          onError={(e) => (e.currentTarget.style.display = 'none')}
-        />
-      ))}
+      {avatarSlots.map(({ s, pos }) => {
+        const style = {
+          left: `${(x(s.points.length - 1) / W) * 100}%`,
+          top: `${(pos / H) * 100}%`,
+          borderColor: s.color,
+        };
+        return s.avatarUrl ? (
+          <img
+            key={s.name}
+            className="avatar chart-avatar"
+            src={s.avatarUrl}
+            alt={s.name}
+            title={s.name}
+            referrerPolicy="no-referrer"
+            style={style}
+            onError={(e) => (e.currentTarget.style.display = 'none')}
+          />
+        ) : (
+          <svg key={s.name} className="avatar chart-avatar" viewBox="0 0 64 64" style={style}>
+            <title>{s.name}</title>
+            <rect width="64" height="64" rx="32" fill={seatColor(s.seat)} />
+            <text x="32" y="44" fontSize="34" fontWeight="700" fill="#fff" textAnchor="middle">
+              {([...s.name.trim()][0] ?? '?').toUpperCase()}
+            </text>
+          </svg>
+        );
+      })}
     </div>
   );
 }

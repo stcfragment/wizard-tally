@@ -40,25 +40,6 @@ export function avatarFor(user: { picture: string | null; email: string | null }
   return user.picture ?? (user.email ? gravatarUrl(user.email) : undefined);
 }
 
-/**
- * Letter avatar for players with no picture at all (guests; Google accounts
- * with neither picture nor email). The background hue hashes the identity
- * key — `google:<sub>` or `guest:<token>` — so the color is stable for a
- * person across games and names, and two same-named players still look
- * different. The hash reveals ~9 bits of the key: no token leakage.
- */
-export function generatedAvatar(identityKey: string, name: string): string {
-  const digest = new Bun.CryptoHasher('sha256').update(identityKey).digest();
-  const hue = (((digest[0]! << 8) | digest[1]!) % 360 << 0);
-  const initial = ([...name.trim()][0] ?? '?').toUpperCase()
-    .replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;');
-  const svg =
-    `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64">` +
-    `<rect width="64" height="64" rx="32" fill="hsl(${hue} 55% 45%)"/>` +
-    `<text x="32" y="44" font-family="sans-serif" font-size="34" font-weight="700" ` +
-    `fill="#fff" text-anchor="middle">${initial}</text></svg>`;
-  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
-}
 
 const SESSION_TTL_MS = 90 * 24 * 3600 * 1000;
 /** Sliding renewal is throttled — at most one expiry-extending write per day per session. */

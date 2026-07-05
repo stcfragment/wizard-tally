@@ -7,9 +7,9 @@ import { fetchMe, logout } from '../lib/auth.ts';
 import { GoogleButton } from '../lib/GoogleButton.tsx';
 import { ThemeToggle } from '../lib/ThemeToggle.tsx';
 import { WizardLogo } from '../lib/WizardLogo.tsx';
-import { guestAvatar } from '../lib/guestAvatar.ts';
-import { forgetGame, getToken, lastGame, rememberGame } from '../lib/token.ts';
-import { chartColor, computeSelfStats, ScoreChart, selfSeries, StatCard } from './stats.tsx';
+import { forgetGame, lastGame, rememberGame } from '../lib/token.ts';
+import { Avatar } from './parts.tsx';
+import { computeSelfStats, ScoreChart, selfSeries, StatCard } from './stats.tsx';
 
 const NAME_KEY = 'wizard:name';
 
@@ -30,16 +30,6 @@ export function Home({
   const [pastGames, setPastGames] = useState<HistorySummary[]>([]);
   const [editingName, setEditingName] = useState(false);
   const [nameDraft, setNameDraft] = useState('');
-  const [ownAvatar, setOwnAvatar] = useState<string | null>(null);
-
-  // Guest identity color — same hash the server uses when a seat is taken.
-  useEffect(() => {
-    let cancelled = false;
-    guestAvatar(getToken(), name)
-      .then((url) => { if (!cancelled) setOwnAvatar(url); })
-      .catch(() => {});
-    return () => { cancelled = true; };
-  }, [name]);
 
   useEffect(() => {
     request<{ games: HistorySummary[] }>('/api/history')
@@ -145,15 +135,7 @@ export function Home({
           accounts the avatar + sign-out. Guests use the same row to set their
           name — create/join stay disabled until one exists. */}
       <div className="account-chip">
-        {(me?.user?.picture ?? ownAvatar) && (
-          <img
-            className="avatar"
-            src={me?.user?.picture ?? ownAvatar!}
-            alt=""
-            referrerPolicy="no-referrer"
-            onError={(e) => (e.currentTarget.style.display = 'none')}
-          />
-        )}
+        <Avatar url={me?.user?.picture ?? undefined} name={name || '?'} />
         <span className={`account-name ${name.trim() ? '' : 'unset'}`}>
           {name.trim() || 'Set your name'}
         </span>
@@ -287,14 +269,10 @@ export function Home({
                 <span className="history-size">{g.standings.length}p</span>
                 <span className="history-winner">
                   <RiTrophyFill size={14} className="medal-1" />
-                  {winner?.avatarUrl && (
-                    <img
-                      className="avatar avatar-sm"
-                      src={winner.avatarUrl}
-                      alt=""
-                      referrerPolicy="no-referrer"
-                      onError={(e) => (e.currentTarget.style.display = 'none')}
-                    />
+                  {winner && (
+                    <span className="avatar-sm-wrap">
+                      <Avatar url={winner.avatarUrl} name={winner.name} seat={winner.seat} />
+                    </span>
                   )}
                   {winner?.name} <strong>{winner?.total}</strong>
                 </span>
@@ -304,7 +282,16 @@ export function Home({
         </div>
       )}
 
-      {me?.buildId && <p className="build-tag">build {me.buildId}</p>}
+      <footer className="home-footer">
+        {me?.buildId && <p className="build-tag">build {me.buildId}</p>}
+        <p className="disclaimer">
+          Unofficial fan-made scorekeeper. Not affiliated with the makers of the{' '}
+          <a href="https://www.wizardcards.com/" target="_blank" rel="noreferrer">
+            Wizard card game
+          </a>
+          , Wizard Cards International Inc.
+        </p>
+      </footer>
     </div>
   );
 }
@@ -342,7 +329,7 @@ function StatsSection({ games }: { games: HistorySummary[] }) {
       {mine && (
         <ScoreChart
           trophies
-          series={[{ name: mine.name, color: chartColor(mine.avatarUrl, mine.name), points: selfSeries(games, size) }]}
+          series={[{ name: mine.name, color: 'var(--accent)', points: selfSeries(games, size) }]}
         />
       )}
     </div>

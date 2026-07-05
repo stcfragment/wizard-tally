@@ -11,32 +11,28 @@
      "name": "Merlin",
      "seat": 0,
      "isHost": true,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p2",
      "name": "Gandalf",
      "seat": 1,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p3",
      "name": "Dresden",
      "seat": 2,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p4",
      "name": "Sabrina",
      "seat": 3,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     }
    ],
    "seq": 4,
@@ -305,10 +301,10 @@
    "finishedAt": 1782054000000
   },
   "tokens": {
-   "guest:demo-merlin-21": "p1",
-   "guest:demo-gandalf-21": "p2",
-   "guest:demo-dresden-21": "p3",
-   "guest:demo-sabrina-21": "p4"
+   "guest:demo-merlin": "p1",
+   "guest:demo-gandalf": "p2",
+   "guest:demo-dresden": "p3",
+   "guest:demo-sabrina": "p4"
   },
   "updatedAt": 1782054000000
  },
@@ -324,32 +320,28 @@
      "name": "Merlin",
      "seat": 0,
      "isHost": true,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p2",
      "name": "Gandalf",
      "seat": 1,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p3",
      "name": "Dresden",
      "seat": 2,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p4",
      "name": "Sabrina",
      "seat": 3,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     }
    ],
    "seq": 4,
@@ -618,10 +610,10 @@
    "finishedAt": 1777042800000
   },
   "tokens": {
-   "guest:demo-merlin-21": "p1",
-   "guest:demo-gandalf-21": "p2",
-   "guest:demo-dresden-21": "p3",
-   "guest:demo-sabrina-21": "p4"
+   "guest:demo-merlin": "p1",
+   "guest:demo-gandalf": "p2",
+   "guest:demo-dresden": "p3",
+   "guest:demo-sabrina": "p4"
   },
   "updatedAt": 1777042800000
  },
@@ -637,32 +629,28 @@
      "name": "Merlin",
      "seat": 0,
      "isHost": true,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p2",
      "name": "Gandalf",
      "seat": 1,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p3",
      "name": "Dresden",
      "seat": 2,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p4",
      "name": "Sabrina",
      "seat": 3,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     }
    ],
    "seq": 4,
@@ -931,10 +919,10 @@
    "finishedAt": 1772118000000
   },
   "tokens": {
-   "guest:demo-merlin-21": "p1",
-   "guest:demo-gandalf-21": "p2",
-   "guest:demo-dresden-21": "p3",
-   "guest:demo-sabrina-21": "p4"
+   "guest:demo-merlin": "p1",
+   "guest:demo-gandalf": "p2",
+   "guest:demo-dresden": "p3",
+   "guest:demo-sabrina": "p4"
   },
   "updatedAt": 1772118000000
  },
@@ -950,32 +938,28 @@
      "name": "Merlin",
      "seat": 0,
      "isHost": true,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p2",
      "name": "Gandalf",
      "seat": 1,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p3",
      "name": "Dresden",
      "seat": 2,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p4",
      "name": "Sabrina",
      "seat": 3,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     }
    ],
    "seq": 4,
@@ -1244,10 +1228,10 @@
    "finishedAt": 1767106800000
   },
   "tokens": {
-   "guest:demo-merlin-21": "p1",
-   "guest:demo-gandalf-21": "p2",
-   "guest:demo-dresden-21": "p3",
-   "guest:demo-sabrina-21": "p4"
+   "guest:demo-merlin": "p1",
+   "guest:demo-gandalf": "p2",
+   "guest:demo-dresden": "p3",
+   "guest:demo-sabrina": "p4"
   },
   "updatedAt": 1767106800000
  },
@@ -1263,32 +1247,28 @@
      "name": "Merlin",
      "seat": 0,
      "isHost": true,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p2",
      "name": "Gandalf",
      "seat": 1,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p3",
      "name": "Dresden",
      "seat": 2,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p4",
      "name": "Sabrina",
      "seat": 3,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     }
    ],
    "seq": 4,
@@ -1557,10 +1537,10 @@
    "finishedAt": 1762182000000
   },
   "tokens": {
-   "guest:demo-merlin-21": "p1",
-   "guest:demo-gandalf-21": "p2",
-   "guest:demo-dresden-21": "p3",
-   "guest:demo-sabrina-21": "p4"
+   "guest:demo-merlin": "p1",
+   "guest:demo-gandalf": "p2",
+   "guest:demo-dresden": "p3",
+   "guest:demo-sabrina": "p4"
   },
   "updatedAt": 1762182000000
  },
@@ -1576,32 +1556,28 @@
      "name": "Merlin",
      "seat": 0,
      "isHost": true,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p2",
      "name": "Gandalf",
      "seat": 1,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p3",
      "name": "Dresden",
      "seat": 2,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p4",
      "name": "Sabrina",
      "seat": 3,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     }
    ],
    "seq": 4,
@@ -1870,10 +1846,10 @@
    "finishedAt": 1757170800000
   },
   "tokens": {
-   "guest:demo-merlin-21": "p1",
-   "guest:demo-gandalf-21": "p2",
-   "guest:demo-dresden-21": "p3",
-   "guest:demo-sabrina-21": "p4"
+   "guest:demo-merlin": "p1",
+   "guest:demo-gandalf": "p2",
+   "guest:demo-dresden": "p3",
+   "guest:demo-sabrina": "p4"
   },
   "updatedAt": 1757170800000
  },
@@ -1889,32 +1865,28 @@
      "name": "Merlin",
      "seat": 0,
      "isHost": true,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p2",
      "name": "Gandalf",
      "seat": 1,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p3",
      "name": "Dresden",
      "seat": 2,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p4",
      "name": "Sabrina",
      "seat": 3,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     }
    ],
    "seq": 4,
@@ -2183,10 +2155,10 @@
    "finishedAt": 1752246000000
   },
   "tokens": {
-   "guest:demo-merlin-21": "p1",
-   "guest:demo-gandalf-21": "p2",
-   "guest:demo-dresden-21": "p3",
-   "guest:demo-sabrina-21": "p4"
+   "guest:demo-merlin": "p1",
+   "guest:demo-gandalf": "p2",
+   "guest:demo-dresden": "p3",
+   "guest:demo-sabrina": "p4"
   },
   "updatedAt": 1752246000000
  },
@@ -2202,32 +2174,28 @@
      "name": "Merlin",
      "seat": 0,
      "isHost": true,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p2",
      "name": "Gandalf",
      "seat": 1,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p3",
      "name": "Dresden",
      "seat": 2,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p4",
      "name": "Sabrina",
      "seat": 3,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     }
    ],
    "seq": 4,
@@ -2496,10 +2464,10 @@
    "finishedAt": 1747234800000
   },
   "tokens": {
-   "guest:demo-merlin-21": "p1",
-   "guest:demo-gandalf-21": "p2",
-   "guest:demo-dresden-21": "p3",
-   "guest:demo-sabrina-21": "p4"
+   "guest:demo-merlin": "p1",
+   "guest:demo-gandalf": "p2",
+   "guest:demo-dresden": "p3",
+   "guest:demo-sabrina": "p4"
   },
   "updatedAt": 1747234800000
  },
@@ -2515,32 +2483,28 @@
      "name": "Merlin",
      "seat": 0,
      "isHost": true,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p2",
      "name": "Gandalf",
      "seat": 1,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p3",
      "name": "Dresden",
      "seat": 2,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p4",
      "name": "Sabrina",
      "seat": 3,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     }
    ],
    "seq": 4,
@@ -2809,10 +2773,10 @@
    "finishedAt": 1742310000000
   },
   "tokens": {
-   "guest:demo-merlin-21": "p1",
-   "guest:demo-gandalf-21": "p2",
-   "guest:demo-dresden-21": "p3",
-   "guest:demo-sabrina-21": "p4"
+   "guest:demo-merlin": "p1",
+   "guest:demo-gandalf": "p2",
+   "guest:demo-dresden": "p3",
+   "guest:demo-sabrina": "p4"
   },
   "updatedAt": 1742310000000
  },
@@ -2828,32 +2792,28 @@
      "name": "Merlin",
      "seat": 0,
      "isHost": true,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p2",
      "name": "Gandalf",
      "seat": 1,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p3",
      "name": "Dresden",
      "seat": 2,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p4",
      "name": "Sabrina",
      "seat": 3,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     }
    ],
    "seq": 4,
@@ -3122,10 +3082,10 @@
    "finishedAt": 1737298800000
   },
   "tokens": {
-   "guest:demo-merlin-21": "p1",
-   "guest:demo-gandalf-21": "p2",
-   "guest:demo-dresden-21": "p3",
-   "guest:demo-sabrina-21": "p4"
+   "guest:demo-merlin": "p1",
+   "guest:demo-gandalf": "p2",
+   "guest:demo-dresden": "p3",
+   "guest:demo-sabrina": "p4"
   },
   "updatedAt": 1737298800000
  },
@@ -3141,32 +3101,28 @@
      "name": "Merlin",
      "seat": 0,
      "isHost": true,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p2",
      "name": "Gandalf",
      "seat": 1,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p3",
      "name": "Dresden",
      "seat": 2,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p4",
      "name": "Sabrina",
      "seat": 3,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     }
    ],
    "seq": 4,
@@ -3435,10 +3391,10 @@
    "finishedAt": 1732374000000
   },
   "tokens": {
-   "guest:demo-merlin-21": "p1",
-   "guest:demo-gandalf-21": "p2",
-   "guest:demo-dresden-21": "p3",
-   "guest:demo-sabrina-21": "p4"
+   "guest:demo-merlin": "p1",
+   "guest:demo-gandalf": "p2",
+   "guest:demo-dresden": "p3",
+   "guest:demo-sabrina": "p4"
   },
   "updatedAt": 1732374000000
  },
@@ -3454,32 +3410,28 @@
      "name": "Merlin",
      "seat": 0,
      "isHost": true,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p2",
      "name": "Gandalf",
      "seat": 1,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p3",
      "name": "Dresden",
      "seat": 2,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p4",
      "name": "Sabrina",
      "seat": 3,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     }
    ],
    "seq": 4,
@@ -3748,10 +3700,10 @@
    "finishedAt": 1727362800000
   },
   "tokens": {
-   "guest:demo-merlin-21": "p1",
-   "guest:demo-gandalf-21": "p2",
-   "guest:demo-dresden-21": "p3",
-   "guest:demo-sabrina-21": "p4"
+   "guest:demo-merlin": "p1",
+   "guest:demo-gandalf": "p2",
+   "guest:demo-dresden": "p3",
+   "guest:demo-sabrina": "p4"
   },
   "updatedAt": 1727362800000
  },
@@ -3767,32 +3719,28 @@
      "name": "Merlin",
      "seat": 0,
      "isHost": true,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p2",
      "name": "Gandalf",
      "seat": 1,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p3",
      "name": "Dresden",
      "seat": 2,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p4",
      "name": "Sabrina",
      "seat": 3,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     }
    ],
    "seq": 4,
@@ -4061,10 +4009,10 @@
    "finishedAt": 1783004400000
   },
   "tokens": {
-   "guest:demo-merlin-21": "p1",
-   "guest:demo-gandalf-21": "p2",
-   "guest:demo-dresden-21": "p3",
-   "guest:demo-sabrina-21": "p4"
+   "guest:demo-merlin": "p1",
+   "guest:demo-gandalf": "p2",
+   "guest:demo-dresden": "p3",
+   "guest:demo-sabrina": "p4"
   },
   "updatedAt": 1783004400000
  },
@@ -4080,32 +4028,28 @@
      "name": "Merlin",
      "seat": 0,
      "isHost": true,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p2",
      "name": "Gandalf",
      "seat": 1,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(245%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p3",
      "name": "Dresden",
      "seat": 2,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(160%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ED%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     },
     {
      "id": "p4",
      "name": "Sabrina",
      "seat": 3,
      "isHost": false,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(80%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     }
    ],
    "seq": 4,
@@ -4238,10 +4182,10 @@
    "finishedAt": null
   },
   "tokens": {
-   "guest:demo-merlin-21": "p1",
-   "guest:demo-gandalf-21": "p2",
-   "guest:demo-dresden-21": "p3",
-   "guest:demo-sabrina-21": "p4"
+   "guest:demo-merlin": "p1",
+   "guest:demo-gandalf": "p2",
+   "guest:demo-dresden": "p3",
+   "guest:demo-sabrina": "p4"
   },
   "updatedAt": 1783263600000
  },
@@ -4257,8 +4201,7 @@
      "name": "Merlin",
      "seat": 0,
      "isHost": true,
-     "connected": true,
-     "avatarUrl": "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22hsl(10%2055%25%2045%25)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2244%22%20font-family%3D%22sans-serif%22%20font-size%3D%2234%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EM%3C%2Ftext%3E%3C%2Fsvg%3E"
+     "connected": true
     }
    ],
    "seq": 1,
@@ -4271,7 +4214,7 @@
    "finishedAt": null
   },
   "tokens": {
-   "guest:demo-merlin-21": "p1"
+   "guest:demo-merlin": "p1"
   },
   "updatedAt": 1783263600000
  }

@@ -14,7 +14,7 @@ export function GameOver({ tab, onExit }: { tab: 'game' | 'stats'; onExit: () =>
   if (tab === 'stats') {
     return (
       <div className="stack">
-        <RosterStats playerNames={view.players.map((p) => p.name)} size={view.players.length} />
+        <RosterStats players={view.players} size={view.players.length} />
       </div>
     );
   }

@@ -305,7 +305,10 @@ input:focus { border-color: var(--accent); }
 .stats-table td:first-child svg { vertical-align: -0.125em; }
 .stats-table tbody tr { border-top: 1px solid var(--border); }
 .stats-table thead th { font-weight: 600; padding-bottom: 8px; vertical-align: bottom; }
-.stats-table thead th .avatar { display: block; margin: 0 auto 3px; }
+.stats-table thead th .table-avatar { display: block; width: 24px; height: 24px; margin: 0 auto 3px; }
+.table-avatar .avatar { display: block; border-color: var(--ring, var(--border)); }
+/* Past-games rows shrink the shared Avatar to the small badge size. */
+.avatar-sm-wrap .avatar { width: 20px; height: 20px; }
 .stats-table thead th span {
   display: block;
   overflow: hidden;
@@ -399,14 +402,22 @@ input:focus { border-color: var(--accent); }
 .history-winner { display: inline-flex; align-items: center; gap: 6px; }
 .avatar-sm { width: 20px; height: 20px; }
 
-.build-tag {
+.home-footer {
   margin-top: auto;
   padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.build-tag,
+.disclaimer {
+  margin: 0;
   text-align: center;
   font-size: 0.7rem;
   color: var(--text-dim);
   opacity: 0.7;
 }
+.disclaimer a { color: inherit; }
 .rejoin-card {
   text-align: center;
   font-size: 1.05rem;
@@ -471,8 +482,9 @@ input:focus { border-color: var(--accent); }
 /* No page padding above the sticky header — it would vanish on scroll.
    The header's own padding travels with it, so rest == stuck. */
 .page.game { padding-top: 0; }
-/* Same effective top gap as game pages (their header has 8px padding). */
-.page.home { padding-top: 8px; }
+/* Same effective top gap as game pages (their header has 8px padding), and
+   no tabbar on home — the huge bottom padding would just be a gap. */
+.page.home { padding-top: 8px; padding-bottom: 16px; }
 .game-header {
   display: flex;
   align-items: center;
@@ -672,8 +684,6 @@ input:focus { border-color: var(--accent); }
   color: var(--crown);
 }
 .crown-inline { color: var(--crown); vertical-align: -0.125em; }
-.presence { display: inline-flex; align-items: center; color: var(--good); }
-.player-tag.offline .presence { color: var(--text-dim); }
 .tag-suffix {
   font-size: 0.7rem;
   color: var(--text-dim);

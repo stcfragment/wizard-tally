@@ -142,20 +142,13 @@ describe('auth & validation', () => {
     }
   });
 
-  test('guests get deterministic letter avatars keyed by token', async () => {
+  test('guests carry no server avatar — letter avatars are drawn client-side by seat', async () => {
     const { app } = await makeApp();
     const a = (await (await post(app, '/api/games', 'tok-one', { name: 'Merlin' })).json()) as {
-      view: { players: Array<{ avatarUrl?: string }> };
+      view: { players: Array<{ avatarUrl?: string; seat: number }> };
     };
-    const url = a.view.players[0]!.avatarUrl!;
-    expect(url).toStartWith('data:image/svg+xml,');
-    expect(decodeURIComponent(url)).toContain('>M</text>'); // initial from the name
-
-    // Same token → same avatar in a different game; different token → different color.
-    const b = (await (await post(app, '/api/games', 'tok-one', { name: 'Merlin' })).json()) as typeof a;
-    expect(b.view.players[0]!.avatarUrl).toBe(url);
-    const c = (await (await post(app, '/api/games', 'tok-two', { name: 'Merlin' })).json()) as typeof a;
-    expect(c.view.players[0]!.avatarUrl).not.toBe(url);
+    expect(a.view.players[0]!.avatarUrl).toBeUndefined();
+    expect(a.view.players[0]!.seat).toBe(0);
   });
 
   test('guest cookie: set from the header, authenticates alone, header wins on conflict', async () => {

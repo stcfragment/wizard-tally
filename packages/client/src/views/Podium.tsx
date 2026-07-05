@@ -26,7 +26,7 @@ export function Podium({ players, totals }: { players: Player[]; totals: Record<
     <div className="podium">
       {spots.map(({ player, rank }) => (
         <div key={player!.id} className={`podium-spot podium-${rank}`}>
-          <Avatar url={player!.avatarUrl} />
+          <Avatar url={player!.avatarUrl} name={player!.name} seat={player!.seat} />
           <span className="podium-name">{player!.name}</span>
           <span className="podium-score">{totals[player!.id] ?? 0}</span>
           <div className="podium-block">{rank}</div>

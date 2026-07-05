@@ -88,10 +88,7 @@ export function History({ id, onExit }: { id: string; onExit: () => void }) {
               </GameContext.Provider>
             </>
           ) : (
-            <RosterStats
-              playerNames={view.players.map((p) => p.name)}
-              size={view.players.length}
-            />
+            <RosterStats players={view.players} size={view.players.length} />
           )}
         </div>
       </main>

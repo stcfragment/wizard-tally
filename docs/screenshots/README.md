@@ -5,9 +5,8 @@ stay in sync with the UI (regeneration instructions at the bottom).
 
 ## Home
 
-Your identity chip (display name, editable in a modal; guests get a letter avatar
-colored by their device identity), one-tap game creation, and your lifetime stats
-with a score chart — trophies mark the games you won.
+Your identity chip (display name, editable in a modal), one-tap game creation, and
+your lifetime stats with a score chart — trophies mark the games you won.
 
 <img src="home.png" alt="Home screen" width="400">
 
@@ -53,8 +52,8 @@ table, players in alphabetical order.
 ## Group stats
 
 Lifetime stats scoped to this exact group of players: a score-history chart in
-each player's identity color, and a heat-mapped table (green best, red worst,
-per row).
+each player's seat color, and a heat-mapped table (green best, red worst, per
+row).
 
 <img src="group-stats.png" alt="Group stats" width="400">
 

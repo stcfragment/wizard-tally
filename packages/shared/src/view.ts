@@ -103,6 +103,8 @@ export interface HistorySummary {
   /** Sorted by total, best first. */
   standings: Array<{
     name: string;
+    /** The player's seat in this game (0-based) — drives letter-avatar colors. */
+    seat: number;
     total: number;
     avatarUrl?: string;
     /** Tricks taken across the game. */
@@ -154,6 +156,7 @@ export function historySummary(state: GameState): HistorySummary {
       }
       return {
         name: p.name,
+        seat: p.seat,
         total: totals[p.id] ?? 0,
         ...(p.avatarUrl ? { avatarUrl: p.avatarUrl } : {}),
         tricks,
