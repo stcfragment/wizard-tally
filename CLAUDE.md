@@ -94,6 +94,18 @@ Cloud Run + Turso: `STORE=libsql`, `LIBSQL_URL`, `LIBSQL_AUTH_TOKEN`, `HSTS=1`,
 Verification habit: `bun test && bun run check`, deploy, then `curl <host>/api/health`.
 Client-render bugs need a real browser — curl smoke tests can't catch them (see hooks gotcha).
 
+## Demo data, screenshots, previews
+
+- `SEED_DEMO=1 bun run dev` boots pre-populated: deterministic demo games (Merlin/
+  Gandalf/Dresden/Sabrina) from the frozen fixture `packages/server/src/demo-fixture.json`.
+  The generator is `devSeed.ts`; regenerate DELIBERATELY with `bun run fixture` (the
+  devSeed test failing after a state-shape change is the signal).
+- `bun run screenshots` → docs/screenshots/*.png, headless + byte-identical across runs.
+  Rerun after UI changes so the README stays honest.
+- `bun run og-image` → the /og.png link-preview card (rendered from the live hero logo).
+- `UNSAFE_DISABLE_RATE_LIMITS=1` (dev-only, refused in production) for harnesses that
+  hammer the API.
+
 ## Docs
 
 - `docs/security.md` — **invariants, threat→mechanism map, and the security review checklist**
