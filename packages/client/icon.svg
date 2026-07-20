@@ -1,0 +1,36 @@
+<!-- Wizard hat logo: swooping brim, drooping folded tip, buckle band, stars.
+     Original artwork — the canonical full icon. Rendered in-app by
+     src/lib/WizardLogo.tsx and composed into og.png by tools/og-image.ts.
+     (favicon.svg is the separate simplified small-size mark.) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <clipPath id="cone">
+      <path d="M18 39
+        C20.5 27.5 25 15.5 29.5 8
+        C31 5 33.5 3.6 36.5 4.4
+        C42.5 6.2 48.5 10 51.5 16.5
+        C52.3 18.3 51 19.6 49 19
+        C45.5 17.8 42.8 15.6 41 12.8
+        C42 20.5 44.3 29.5 46.5 39 Z" />
+    </clipPath>
+  </defs>
+  <!-- One smooth swoosh — the pointed tips sit higher than the belly. -->
+  <path d="M2 44
+    C6 38.5 16 34.5 32 34.5
+    C48 34.5 58 38.5 62 44
+    C56 50.5 45 53.5 32 53.5
+    C19 53.5 8 50.5 2 44 Z" fill="#7c3aed" />
+  <path d="M18 39
+    C20.5 27.5 25 15.5 29.5 8
+    C31 5 33.5 3.6 36.5 4.4
+    C42.5 6.2 48.5 10 51.5 16.5
+    C52.3 18.3 51 19.6 49 19
+    C45.5 17.8 42.8 15.6 41 12.8
+    C42 20.5 44.3 29.5 46.5 39 Z" fill="#8b5cf6" />
+  <path d="M29.92 16.91 L30.11 20.29 L33.30 21.43 L30.15 22.66 L30.05 26.04 L27.90 23.43 L24.66 24.38 L26.48 21.53 L24.58 18.73 L27.85 19.59 Z" fill="#efeaff" />
+  <path d="M38.68 25.87 L40.32 27.61 L42.57 26.77 L41.42 28.88 L42.91 30.76 L40.56 30.32 L39.23 32.31 L38.92 29.94 L36.61 29.29 L38.78 28.26 Z" fill="#efeaff" />
+  <path d="M40.46 8.95 L39.55 10.46 L40.58 11.88 L38.87 11.48 L37.83 12.91 L37.68 11.15 L36.00 10.61 L37.63 9.92 L37.63 8.16 L38.78 9.49 Z" fill="#efeaff" />
+  <!-- Ribbon clipped to the cone so its ends land exactly on the hat's edges. -->
+  <rect x="14" y="32.8" width="36" height="6.6" fill="#4c1d95" clip-path="url(#cone)" />
+  <rect x="28.9" y="33" width="7.2" height="6.2" rx="1.6" stroke="#efeaff" stroke-width="1.8" />
+</svg>
