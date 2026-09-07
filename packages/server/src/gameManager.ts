@@ -40,7 +40,15 @@ interface GameEntry {
   lastActivityAt: number;
 }
 
-type Subscriber = (view: PlayerView) => void;
+// Returns the write's promise (or void) so the manager can notice a failed write to a
+// dead connection and reap the subscriber — see deliver()/reap().
+type Subscriber = (view: PlayerView) => void | Promise<unknown>;
+
+interface SubEntry {
+  playerId: string;
+  send: Subscriber;
+  onClose?: () => void;
+}
 
 const PRESENCE_GRACE_MS = 5_000;
 
@@ -59,7 +67,7 @@ function isOver(state: GameState): boolean {
 
 export class GameManager {
   private games = new Map<string, GameEntry>();
-  private subscribers = new Map<string, Set<{ playerId: string; send: Subscriber; onClose?: () => void }>>();
+  private subscribers = new Map<string, Set<SubEntry>>();
   private presence = new Map<string, { count: number; timer: ReturnType<typeof setTimeout> | null }>();
 
   constructor(private store: GameStore) {}
@@ -88,9 +96,74 @@ export class GameManager {
   private broadcast(code: string): void {
     const entry = this.games.get(code);
     if (!entry) return;
-    for (const sub of this.subscribers.get(code) ?? []) {
-      sub.send(viewFor(entry.state, sub.playerId));
+    // Snapshot the set: deliver() may reap (mutate) it on a failed write.
+    for (const sub of [...(this.subscribers.get(code) ?? [])]) {
+      this.deliver(code, sub, viewFor(entry.state, sub.playerId));
     }
+  }
+
+  /**
+   * Push a view to one subscriber, reaping it if the write fails. Writing to a
+   * dropped connection is how a dead stream is detected on Cloud Run (client
+   * disconnects often aren't signalled), so this is the fast path that keeps the
+   * per-player stream count honest between the slower ping-based cleanups.
+   */
+  private deliver(code: string, sub: SubEntry, view: PlayerView): void {
+    let result: void | Promise<unknown>;
+    try {
+      result = sub.send(view);
+    } catch {
+      this.reap(code, sub, 'write_failed');
+      return;
+    }
+    if (result && typeof (result as Promise<unknown>).then === 'function') {
+      (result as Promise<unknown>).catch(() => this.reap(code, sub, 'write_failed'));
+    }
+  }
+
+  /** Remove a subscriber and release its presence slot. Idempotent: a stream that is
+   *  reaped here and later unsubscribes (or vice versa) only decrements presence once. */
+  private reap(code: string, sub: SubEntry, reason: 'closed' | 'write_failed' | 'displaced'): void {
+    if (!this.subscribers.get(code)?.delete(sub)) return;
+    sub.onClose?.();
+    this.markPresence(code, sub.playerId, -1);
+    logEvent('stream_close', {
+      code,
+      seat: sub.playerId,
+      reason,
+      streams: this.countStreams(code, sub.playerId),
+    });
+  }
+
+  private countStreams(code: string, playerId: string): number {
+    let n = 0;
+    for (const s of this.subscribers.get(code) ?? []) if (s.playerId === playerId) n += 1;
+    return n;
+  }
+
+  /**
+   * Whether this identity may open a stream on this game — resolves identity/game.
+   * Called BEFORE the SSE response is upgraded so an unknown game or token gets a
+   * real 404/403 instead of a 200 that closes immediately (which EventSource treats
+   * as a normal end and retries instantly). There is deliberately no stream-count
+   * check here: subscribe() never refuses, it displaces — see the comment there.
+   */
+  canSubscribe(code: string, identity: Identity): Result<void> {
+    const resolved = this.resolve(code, identity);
+    if (!resolved.ok) return resolved;
+    return { ok: true, value: undefined };
+  }
+
+  /** The server's count of open streams for this identity's seat (null if it can't resolve). */
+  streamInfo(code: string, identity: Identity): { streams: number; max: number } | null {
+    const resolved = this.resolve(code, identity);
+    if (!resolved.ok) return null;
+    const { entry, playerId } = resolved.value;
+    return { streams: this.countStreams(entry.state.code, playerId), max: MAX_STREAMS_PER_PLAYER };
+  }
+
+  activeGameCount(): number {
+    return this.games.size;
   }
 
   private resolve(code: string, identity: Identity): Result<{ entry: GameEntry; playerId: string }> {
@@ -316,23 +389,42 @@ export class GameManager {
       subs = new Set();
       this.subscribers.set(normalizedCode, subs);
     }
-    let mine = 0;
-    for (const s of subs) if (s.playerId === playerId) mine += 1;
-    if (mine >= MAX_STREAMS_PER_PLAYER) {
-      return err('TOO_MANY', 'Too many open streams for this player.');
+    const player = loggableKey(identity.keys[0] ?? '');
+    // At the cap, displace the OLDEST of this seat's streams rather than refuse. The
+    // server can't reliably tell a zombie from a live stream: Cloud Run's proxy keeps
+    // the backend connection open after a phone drops, so no abort fires and ping
+    // writes succeed into the proxy's buffer. A reconnect is the strongest signal that
+    // an earlier stream is dead — refusing it (the old TOO_MANY) locked a seat out for
+    // good once four zombies had piled up. A displaced LIVE stream (a real extra tab)
+    // simply reconnects and displaces the next-oldest; the cap still bounds resources.
+    while (this.countStreams(normalizedCode, playerId) >= MAX_STREAMS_PER_PLAYER) {
+      let oldest: SubEntry | undefined;
+      for (const s of subs) {
+        if (s.playerId === playerId) {
+          oldest = s; // Sets iterate in insertion order: first match is the oldest
+          break;
+        }
+      }
+      if (!oldest) break;
+      this.reap(normalizedCode, oldest, 'displaced');
     }
-    const sub = { playerId, send, ...(onClose ? { onClose } : {}) };
+    const sub: SubEntry = { playerId, send, ...(onClose ? { onClose } : {}) };
     subs.add(sub);
     this.markPresence(normalizedCode, playerId, +1);
+    logEvent('stream_open', {
+      code: normalizedCode,
+      seat: playerId,
+      player,
+      streams: this.countStreams(normalizedCode, playerId),
+    });
 
-    send(viewFor(entry.state, playerId));
+    // The initial view IS the hydration; deliver() so a write to an already-dead
+    // connection reaps the slot instead of leaking it.
+    this.deliver(normalizedCode, sub, viewFor(entry.state, playerId));
 
     return {
       ok: true,
-      value: () => {
-        subs.delete(sub);
-        this.markPresence(normalizedCode, playerId, -1);
-      },
+      value: () => this.reap(normalizedCode, sub, 'closed'),
     };
   }
 
@@ -385,6 +477,8 @@ export class GameManager {
 
   /** Drop a game from memory: close its streams, cancel presence timers, forget it. */
   private evict(code: string): void {
+    const streams = this.subscribers.get(code)?.size ?? 0;
+    if (streams > 0) logEvent('streams_evicted', { code, streams });
     for (const sub of this.subscribers.get(code) ?? []) sub.onClose?.();
     this.subscribers.delete(code);
     for (const [key, p] of this.presence) {

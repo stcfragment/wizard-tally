@@ -9,7 +9,7 @@ import type { AuthService } from './auth.ts';
 import { avatarFor } from './auth.ts';
 import type { ApiError, GameManager, Identity } from './gameManager.ts';
 import { statusForError } from './gameManager.ts';
-import { logEvent } from './log.ts';
+import { logEvent, loggableKey } from './log.ts';
 import { clientIp, clientKeyOf, rateLimit } from './rateLimit.ts';
 import { securityHeadersMiddleware } from './securityHeaders.ts';
 
@@ -47,6 +47,7 @@ const LIMITS = {
   auth: { windowMs: 600_000, max: 10 },
   actions: { windowMs: 60_000, max: 60 },
   history: { windowMs: 60_000, max: 30 },
+  diag: { windowMs: 60_000, max: 6 },
 } as const;
 
 export function createApp(manager: GameManager, options: AppOptions = {}) {
@@ -254,9 +255,12 @@ export function createApp(manager: GameManager, options: AppOptions = {}) {
   app.get('/api/games/:code/events', async (c) => {
     const identity = await identityOf(c);
     if (!identity) return noIdentity(c);
-    // Authenticate BEFORE upgrading to a stream so bad requests get real statuses.
-    const probe = manager.view(c.req.param('code'), identity);
-    if (!probe.ok) return fail(c, probe.error);
+    // Authenticate BEFORE upgrading to a stream so an unknown game/token gets a real
+    // status. A failure after streamSSE has sent its 200 header can only close the
+    // stream immediately, which EventSource treats as a normal end and retries
+    // instantly — a reconnect storm.
+    const gate = manager.canSubscribe(c.req.param('code'), identity);
+    if (!gate.ok) return fail(c, gate.error);
 
     c.header('Cache-Control', 'no-cache');
     c.header('X-Accel-Buffering', 'no');
@@ -271,32 +275,94 @@ export function createApp(manager: GameManager, options: AppOptions = {}) {
       const sub = manager.subscribe(
         c.req.param('code'),
         identity,
-        (view) => {
-          void stream.writeSSE({
+        (view) =>
+          stream.writeSSE({
             event: 'state',
             data: JSON.stringify(view),
             id: String(view.version),
-          });
-        },
-        // The janitor evicted the game: stop pinging so the response ends and
-        // the client's reconnect gets an honest 404.
+          }),
+        // The manager dropped this stream — evicted game, failed write, or displaced by
+        // a newer stream for the same seat. End the response NOW rather than at the next
+        // ping tick (up to 25 s away): a displaced live tab reconnects immediately, and
+        // an evicted game's reconnect gets an honest 404. The finally below still runs.
         () => {
           open = false;
+          stream.close().catch(() => {});
         }
       );
-      if (!sub.ok) return; // race: game vanished between probe and subscribe
+      if (!sub.ok) return; // race: game vanished between gate and here
       unsubscribe = sub.value;
 
-      // After the snapshot: which build sent it. A client that knows a
-      // different id reloads — this is what refreshes phones mid-game
-      // right after a deploy (their reconnect lands here).
-      await stream.writeSSE({ event: 'server', data: JSON.stringify({ buildId }) });
+      try {
+        // After the snapshot: which build sent it. A client that knows a
+        // different id reloads — this is what refreshes phones mid-game
+        // right after a deploy (their reconnect lands here).
+        await stream.writeSSE({ event: 'server', data: JSON.stringify({ buildId }) });
 
-      while (open) {
-        await stream.sleep(25_000);
-        if (open) await stream.write(': ping\n\n');
+        while (open) {
+          await stream.sleep(25_000);
+          if (open) await stream.write(': ping\n\n');
+        }
+      } finally {
+        // Release the slot on EVERY exit — abort, a ping-write failure (the usual way a
+        // dropped Cloud Run connection is noticed), or an error. Previously this was wired
+        // only to onAbort, which doesn't fire reliably; leaked subscribers then tripped the
+        // per-player cap and wedged the seat into a permanent reconnect loop.
+        unsubscribe?.();
       }
     });
+  });
+
+  // ---- client diagnostics ----
+
+  // A phone can't be inspected from the server; this is the channel for its on-device
+  // diag buffer (client lib/diag.ts) to reach the logs. Anonymous is allowed on purpose:
+  // a client whose identity is broken is exactly the one we need to hear from. All
+  // client-supplied strings are bounded and truncated; the client only ever writes
+  // tags/details, never names or tokens.
+  app.post('/api/diag', limit(LIMITS.diag), async (c) => {
+    const body = (await c.req.json().catch(() => null)) as Record<string, unknown> | null;
+    if (!body || typeof body !== 'object' || !Array.isArray(body.entries) || body.entries.length > 60) {
+      return fail(c, { code: 'BAD_REQUEST', message: 'Expected a diagnostics report.' });
+    }
+    const str = (v: unknown, max: number) => (typeof v === 'string' ? v.slice(0, max) : undefined);
+    const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+
+    const entries: { t: number | null; tag: string; detail?: string }[] = [];
+    for (const raw of body.entries as unknown[]) {
+      const e = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : null;
+      const tag = e ? str(e.tag, 24) : undefined;
+      if (!e || !tag) return fail(c, { code: 'BAD_REQUEST', message: 'Bad diagnostics entry.' });
+      const detail = str(e.detail, 200);
+      entries.push({ t: num(e.t), tag, ...(detail ? { detail } : {}) });
+    }
+    const conn =
+      body.connection && typeof body.connection === 'object' ? (body.connection as Record<string, unknown>) : {};
+
+    const identity = await identityOf(c);
+    const code = str(body.code, 8);
+    logEvent('client_diag', {
+      reason: str(body.reason, 40) ?? 'unspecified',
+      player: identity ? loggableKey(identity.keys[0]!) : null,
+      ...(code ? { code } : {}),
+      clientBuildId: str(body.buildId, 32) ?? null,
+      serverBuildId: buildId ?? null,
+      // The server's own view of this seat's streams, right beside the client's
+      // "reconnecting" — says at a glance whether the per-player cap is the cause.
+      streams: identity && code ? manager.streamInfo(code, identity) : null,
+      ua: str(body.ua, 200) ?? null,
+      connection: {
+        status: str(conn.status, 16) ?? null,
+        readyState: num(conn.readyState),
+        errors: num(conn.errors),
+        totalErrors: num(conn.totalErrors),
+        reopens: num(conn.reopens),
+        lastStateAt: num(conn.lastStateAt),
+        lastVersion: num(conn.lastVersion),
+      },
+      entries,
+    });
+    return c.body(null, 204);
   });
 
   if (options.staticDir) {

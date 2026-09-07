@@ -552,3 +552,54 @@ describe('google auth', () => {
     expect(view.ok).toBe(true);
   });
 });
+
+describe('client diagnostics', () => {
+  const report = (extra: Record<string, unknown> = {}) => ({
+    reason: 'manual',
+    buildId: 'abc123',
+    ua: 'test-agent',
+    connection: {
+      status: 'reconnecting',
+      readyState: 2,
+      errors: 5,
+      totalErrors: 5,
+      reopens: 1,
+      lastStateAt: 1,
+      lastVersion: 3,
+    },
+    entries: [{ t: 1, tag: 'sse', detail: 'error readyState=2 consecutive=5' }],
+    ...extra,
+  });
+
+  test('a report from a seated player is accepted', async () => {
+    const { app } = await makeApp();
+    const code = await threePlayerGame(app);
+    const res = await post(app, '/api/diag', TOKENS.ann, report({ code }));
+    expect(res.status).toBe(204);
+  });
+
+  test('anonymous reports are accepted — a broken identity is who we need to hear from', async () => {
+    const { app } = await makeApp();
+    const res = await app.request('/api/diag', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(report()),
+    });
+    expect(res.status).toBe(204);
+  });
+
+  test('malformed reports are rejected', async () => {
+    const { app } = await makeApp();
+    const bad: unknown[] = [
+      null,
+      'nope',
+      { entries: 'not-an-array' },
+      report({ entries: Array.from({ length: 61 }, () => ({ t: 1, tag: 'x' })) }),
+      report({ entries: [{ t: 1 }] }), // entry without a tag
+    ];
+    for (const body of bad) {
+      const res = await post(app, '/api/diag', TOKENS.host, body);
+      expect(res.status).toBe(400);
+    }
+  });
+});

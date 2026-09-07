@@ -300,7 +300,7 @@ export function Game({ code, onExit }: { code: string; onExit: () => void }) {
           </div>
         </main>
 
-        {showDiag && <Diagnostics onClose={() => setShowDiag(false)} />}
+        {showDiag && <Diagnostics code={view.code} onClose={() => setShowDiag(false)} />}
 
         {confirmUndo && undoText && (
           <div className="modal-backdrop" onClick={() => setConfirmUndo(false)}>

@@ -8,6 +8,11 @@
 let known: string | null = null;
 let reloading = false;
 
+/** The build id this client first saw (null before any /api response). */
+export function currentBuildId(): string | null {
+  return known;
+}
+
 export function checkBuildId(id: string | null | undefined): void {
   if (!id || reloading) return;
   if (known === null) {

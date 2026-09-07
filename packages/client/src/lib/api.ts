@@ -63,3 +63,8 @@ export function eventsUrl(code: string): string {
   // opening the stream. Keeps the bearer token out of proxy logs.
   return `/api/games/${code}/events`;
 }
+
+/** Client diagnostics report (see lib/diag.ts). The server logs it; 204 on success. */
+export function postDiag(report: unknown) {
+  return request<null>('/api/diag', { method: 'POST', body: JSON.stringify(report) });
+}

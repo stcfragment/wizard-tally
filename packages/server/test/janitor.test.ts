@@ -113,17 +113,49 @@ describe('avatar refresh', () => {
 });
 
 describe('caps', () => {
-  test('a player gets 4 concurrent streams, not 5', async () => {
+  test('a 5th stream for a seat displaces the oldest instead of being refused', async () => {
     const { manager } = await makeManager();
     const code = await threePlayers(manager);
+    const closed: number[] = [];
     for (let i = 0; i < 4; i++) {
-      expect(manager.subscribe(code, guest('ann'), () => {}).ok).toBe(true);
+      expect(manager.subscribe(code, guest('ann'), () => {}, () => closed.push(i)).ok).toBe(true);
     }
-    const fifth = manager.subscribe(code, guest('ann'), () => {});
-    expect(fifth.ok).toBe(false);
-    if (!fifth.ok) expect(fifth.error.code).toBe('TOO_MANY');
+    expect(manager.streamInfo(code, guest('ann'))).toEqual({ streams: 4, max: 4 });
+
+    // A reconnect is never locked out: it lands, and the oldest stream is closed.
+    // (On Cloud Run the oldest is almost always a zombie the server can't detect.)
+    const fifth = manager.subscribe(code, guest('ann'), () => {}, () => closed.push(4));
+    expect(fifth.ok).toBe(true);
+    expect(closed).toEqual([0]);
+    expect(manager.streamInfo(code, guest('ann'))).toEqual({ streams: 4, max: 4 });
+
     // Other players are unaffected.
     expect(manager.subscribe(code, guest('ben'), () => {}).ok).toBe(true);
+  });
+
+  test('a stream whose write fails is reaped on broadcast, freeing its slot', async () => {
+    const { manager } = await makeManager();
+    const code = await threePlayers(manager);
+
+    // Fill Ann's four slots. One stream's connection will die; its send then throws.
+    let annDead = false;
+    expect(
+      manager.subscribe(code, guest('ann'), () => {
+        if (annDead) throw new Error('connection gone');
+      }).ok
+    ).toBe(true);
+    for (let i = 0; i < 3; i++) {
+      expect(manager.subscribe(code, guest('ann'), () => {}).ok).toBe(true);
+    }
+    expect(manager.streamInfo(code, guest('ann'))).toEqual({ streams: 4, max: 4 });
+
+    // A state change broadcasts to every stream; the dead one throws and is reaped.
+    annDead = true;
+    await manager.join(code, guest('dora'), 'Dora'); // 3 -> 4 players triggers a broadcast
+    await Promise.resolve(); // settle the microtask that reaps async rejections
+
+    expect(manager.streamInfo(code, guest('ann'))).toEqual({ streams: 3, max: 4 });
+    expect(manager.streamInfo(code, guest('stranger'))).toBeNull();
   });
 
   test('one identity holds at most 10 active games; finished ones stop counting', async () => {

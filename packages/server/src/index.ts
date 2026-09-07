@@ -10,6 +10,7 @@ import { MemoryStore } from './store/memoryStore.ts';
 import { SqliteAuthStore } from './store/sqliteAuthStore.ts';
 import { SqliteStore } from './store/sqliteStore.ts';
 import type { GameStore } from './store/GameStore.ts';
+import { logEvent } from './log.ts';
 
 const port = Number(process.env.PORT ?? 8787);
 const production = process.env.NODE_ENV === 'production';
@@ -119,6 +120,10 @@ if (!production && !process.env.STATIC_DIR) {
     console.warn('client/index.html not found — API only (M2 mode)');
   }
 }
+
+// One line per boot: correlates restarts (and the game count that survived them)
+// with whatever clients report around the same time.
+logEvent('server_start', { buildId: buildId ?? null, games: manager.activeGameCount(), production });
 
 Bun.serve({
   port,
