@@ -1,6 +1,7 @@
 import type { GameState } from '@wizard/shared';
 import type { AuthStore, AuthUser } from './AuthStore.ts';
 import type { GameStore, PersistedGame } from './GameStore.ts';
+import { logEvent } from '../log.ts';
 
 /**
  * The slice of @libsql/client we use — injected so tests can supply an
@@ -45,13 +46,21 @@ export class LibsqlStore implements GameStore {
   }
 
   async save(game: PersistedGame): Promise<void> {
-    await this.client.execute({
+    // Version-guarded upsert: never let an older state overwrite a newer one.
+    // Cloud Run keeps a superseded revision's instance alive while its SSE
+    // streams are open, and that instance still persists on presence changes
+    // — with a stale in-memory game. Unguarded, one such write rolled a
+    // finished game back to round 8. GameState.version is bumped by every
+    // action and presence flip, so a stale writer always carries a lower
+    // number and its UPDATE is a no-op (rowsAffected 0, logged below).
+    const result = await this.client.execute({
       sql: `INSERT INTO games (id, code, phase, state, secrets, created_at, updated_at, finished_at)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(id) DO UPDATE SET
               code = excluded.code, phase = excluded.phase, state = excluded.state,
               secrets = excluded.secrets, updated_at = excluded.updated_at,
-              finished_at = excluded.finished_at`,
+              finished_at = excluded.finished_at
+            WHERE json_extract(excluded.state, '$.version') >= json_extract(games.state, '$.version')`,
       args: [
         game.state.id,
         game.state.code,
@@ -63,6 +72,14 @@ export class LibsqlStore implements GameStore {
         game.state.finishedAt,
       ],
     });
+    if (result.rowsAffected === 0) {
+      logEvent('stale_save_rejected', {
+        code: game.state.code,
+        gameId: game.state.id,
+        phase: game.state.phase,
+        version: game.state.version,
+      });
+    }
   }
 
   async load(code: string): Promise<PersistedGame | null> {

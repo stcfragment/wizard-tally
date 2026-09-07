@@ -139,3 +139,36 @@ describe('LibsqlAuthStore', () => {
     expect(hit!.user).toEqual({ sub: 's', name: 'New', givenName: 'N', picture: 'p', email: 'e' });
   });
 });
+
+describe('LibsqlStore version guard', () => {
+  const state = (version: number, extra: Record<string, unknown> = {}) => ({
+    id: 'g1', code: 'WXYZ', phase: 'playing', bidMode: 'open', players: [],
+    seq: 1, initialDealerId: null, totalRounds: 12, currentRound: 8, rounds: [],
+    version, createdAt: 1, finishedAt: null, ...extra,
+  });
+
+  test('a stale (lower-version) save never overwrites a newer row', async () => {
+    const store = new LibsqlStore(new FakeLibsqlClient());
+    await store.init();
+    // The live instance finishes the game at version 260.
+    await store.save({ state: state(260, { phase: 'finished', currentRound: 12, finishedAt: 5 }) as never, tokens: {} });
+    // A superseded instance, torn down late with round 8 still in memory,
+    // persists on a presence flip at version 151. It must lose.
+    await store.save({ state: state(151) as never, tokens: {} });
+    const row = await store.loadById('g1');
+    expect(row?.state.version).toBe(260);
+    expect(row?.state.phase).toBe('finished');
+    expect(row?.state.currentRound).toBe(12);
+  });
+
+  test('equal or newer versions still save (normal forward progress, idempotent re-save)', async () => {
+    const store = new LibsqlStore(new FakeLibsqlClient());
+    await store.init();
+    await store.save({ state: state(10) as never, tokens: {} });
+    await store.save({ state: state(10, { currentRound: 9 }) as never, tokens: {} }); // same version: allowed
+    expect((await store.loadById('g1'))?.state.currentRound).toBe(9);
+    await store.save({ state: state(11, { currentRound: 10 }) as never, tokens: {} });
+    expect((await store.loadById('g1'))?.state.version).toBe(11);
+    expect((await store.loadById('g1'))?.state.currentRound).toBe(10);
+  });
+});

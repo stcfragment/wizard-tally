@@ -3,6 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import type { GameState } from '@wizard/shared';
 import type { GameStore, PersistedGame } from './GameStore.ts';
+import { logEvent } from '../log.ts';
 
 /**
  * bun:sqlite is synchronous; wrapping it in the async GameStore interface is
@@ -96,13 +97,16 @@ export class SqliteStore implements GameStore {
   }
 
   async save(game: PersistedGame): Promise<void> {
-    this.db
+    // Version-guarded like LibsqlStore.save: an older in-memory state must never
+    // overwrite a newer row (see the comment there for the incident behind it).
+    const result = this.db
       .query(
         `INSERT INTO games (id, code, phase, state, secrets, created_at, updated_at, finished_at)
          VALUES ($id, $code, $phase, $state, $secrets, $createdAt, $updatedAt, $finishedAt)
          ON CONFLICT(id) DO UPDATE SET
            code = $code, phase = $phase, state = $state, secrets = $secrets,
-           updated_at = $updatedAt, finished_at = $finishedAt`
+           updated_at = $updatedAt, finished_at = $finishedAt
+         WHERE json_extract($state, '$.version') >= json_extract(games.state, '$.version')`
       )
       .run({
         $id: game.state.id,
@@ -114,6 +118,14 @@ export class SqliteStore implements GameStore {
         $updatedAt: Date.now(),
         $finishedAt: game.state.finishedAt,
       });
+    if (result.changes === 0) {
+      logEvent('stale_save_rejected', {
+        code: game.state.code,
+        gameId: game.state.id,
+        phase: game.state.phase,
+        version: game.state.version,
+      });
+    }
   }
 
   async load(code: string): Promise<PersistedGame | null> {
