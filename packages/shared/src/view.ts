@@ -125,6 +125,26 @@ export interface HistorySummary {
   you?: string;
 }
 
+/**
+ * Competition ("Olympic", 1-2-2-4) ranking by total, best first. Tied players
+ * share a rank and the following rank is skipped: two tied for first are both
+ * 1 and the next player is 3 — there is no 2nd. Ties keep the incoming order
+ * (seat order), which affects display position only, never the rank.
+ */
+export function rankByTotal<P extends { id: string }>(
+  players: readonly P[],
+  totals: Record<string, number>
+): Array<{ player: P; rank: number }> {
+  const total = (p: P) => totals[p.id] ?? 0;
+  const ranked = [...players].sort((a, b) => total(b) - total(a));
+  const out: Array<{ player: P; rank: number }> = [];
+  ranked.forEach((player, i) => {
+    const prev = out[i - 1];
+    out.push({ player, rank: prev && total(player) === total(prev.player) ? prev.rank : i + 1 });
+  });
+  return out;
+}
+
 export function historySummary(state: GameState): HistorySummary {
   const totals = cumulativeTotals(state);
   const perRound = roundScores(state);

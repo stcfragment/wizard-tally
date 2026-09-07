@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { historySummary, viewFor } from '../src/index.ts';
+import { historySummary, rankByTotal, viewFor } from '../src/index.ts';
 import { allBid, allBidAndTrump, allTricks, must, pickTrump, started } from './helpers.ts';
 
 describe('bid visibility', () => {
@@ -95,5 +95,46 @@ describe('derived view data', () => {
     });
     expect(byName['Gandalf']).toMatchObject({ bestRound: 20, worstRound: 20, exactBids: 2 });
     expect(byName['Dresden']).toMatchObject({ bestRound: 20, worstRound: -10, underBids: 1 });
+  });
+});
+
+describe('rankByTotal (competition ranking for the podium)', () => {
+  const ps = (...ids: string[]) => ids.map((id) => ({ id }));
+  const ranks = (players: { id: string }[], totals: Record<string, number>) =>
+    rankByTotal(players, totals).map((s) => `${s.player.id}:${s.rank}`);
+
+  test('no ties: 1, 2, 3, 4', () => {
+    expect(ranks(ps('a', 'b', 'c', 'd'), { a: 10, b: 40, c: 30, d: 20 })).toEqual(['b:1', 'c:2', 'd:3', 'a:4']);
+  });
+
+  test('tie for first: two 1s, no 2nd, next is 3rd', () => {
+    expect(ranks(ps('a', 'b', 'c'), { a: 50, b: 50, c: 20 })).toEqual(['a:1', 'b:1', 'c:3']);
+  });
+
+  test('tie for second: 1, 2, 2, then 4th', () => {
+    expect(ranks(ps('a', 'b', 'c', 'd'), { a: 30, b: 60, c: 30, d: 10 })).toEqual(['b:1', 'a:2', 'c:2', 'd:4']);
+  });
+
+  test('tie for third keeps BOTH tied players at rank 3 (the podium overflow bug)', () => {
+    // The real game: Joe (seat 0) and Max (seat 4) both on 110; the old podium
+    // filled three spots by index and silently dropped the later seat.
+    const totals = { joe: 110, wendy: 170, brittany: 200, zalia: 90, max: 110 };
+    const r = rankByTotal(ps('joe', 'wendy', 'brittany', 'zalia', 'max'), totals);
+    expect(r.map((s) => `${s.player.id}:${s.rank}`)).toEqual([
+      'brittany:1',
+      'wendy:2',
+      'joe:3',
+      'max:3',
+      'zalia:5',
+    ]);
+    expect(r.filter((s) => s.rank <= 3).map((s) => s.player.id)).toEqual(['brittany', 'wendy', 'joe', 'max']);
+  });
+
+  test('everyone tied: all rank 1', () => {
+    expect(ranks(ps('a', 'b', 'c'), { a: 0, b: 0, c: 0 })).toEqual(['a:1', 'b:1', 'c:1']);
+  });
+
+  test('missing totals count as 0 and sort last', () => {
+    expect(ranks(ps('a', 'b'), { a: 5 })).toEqual(['a:1', 'b:2']);
   });
 });

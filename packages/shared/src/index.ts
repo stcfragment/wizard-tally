@@ -29,5 +29,5 @@ export {
 } from './scoring.ts';
 export { applyAction, createGame, setAvatar, setConnected } from './reducer.ts';
 export type { Actor, ApplyResult } from './reducer.ts';
-export { bidsRevealed, historySummary, viewFor } from './view.ts';
+export { bidsRevealed, historySummary, rankByTotal, viewFor } from './view.ts';
 export type { HistorySummary, PlayerView, RoundView, TrickMismatch } from './view.ts';
